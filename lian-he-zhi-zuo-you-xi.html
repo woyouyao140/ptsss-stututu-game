@@ -1,0 +1,2493 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>聯合製作遊戲 — JDM 四大天王 + F1 RB21 PTSSS 還是 STU-TU-TU？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#060918;--panel:#0d1330;--panel2:#111a42;--line:#26337a;
+    --ink:#eef2ff;--muted:#9fb0e8;--cyan:#22d3ee;--magenta:#f0f;--pink:#ff2e88;
+    --amber:#ffb020;--green:#2ee66b;--red:#ff4757;--blue:#3b82f6;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(255,46,136,.16), transparent 60%),
+      radial-gradient(900px 500px at 0% 0%, rgba(34,211,238,.14), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font-family:inherit;cursor:pointer;min-height:2.75rem}
+  .wrap{max-width:1240px;margin:0 auto;padding:14px 14px 28px}
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;margin:4px 0 12px}
+  .title{font-family:"Press Start 2P","DotGothic16",monospace;font-size:clamp(18px,4.2vw,34px);line-height:1.25;color:#fff;
+    text-shadow:3px 3px 0 var(--pink),-2px -2px 0 rgba(34,211,238,.75);letter-spacing:.02em}
+  .title .q{color:var(--cyan)}
+  .subtitle{color:var(--muted);font-weight:700;margin-top:6px;font-size:14px}
+  .subtitle b{color:var(--amber)}
+  .head-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .chip-btn{background:var(--panel2);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:900;font-size:14px;box-shadow:0 3px 0 #05081c}
+  .chip-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #05081c}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .tab{background:var(--panel);border:2px solid var(--line);color:var(--muted);border-radius:12px;padding:10px 6px;font-weight:900;font-size:15px;box-shadow:0 4px 0 #04061a}
+  .tab small{display:block;font-family:"Press Start 2P",monospace;font-size:8px;letter-spacing:.08em;margin-top:5px;color:#5f71c4}
+  .tab[aria-selected="true"]{background:linear-gradient(180deg,#1b2a6e,#121c4d);color:#fff;border-color:var(--cyan);box-shadow:0 4px 0 #04061a,0 0 18px rgba(34,211,238,.35)}
+  .tab[aria-selected="true"] small{color:var(--cyan)}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:12px;align-items:start}
+  .card{background:linear-gradient(180deg,rgba(20,28,72,.92),rgba(10,15,40,.96));border:2px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .stage-card{overflow:hidden}
+  .stage{position:relative;background:#05081c;line-height:0}
+  canvas.pixel{width:100%;height:auto;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+  .hud{position:absolute;inset:0;pointer-events:none;line-height:1.2}
+  .hud-top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .hud-box{background:rgba(4,8,28,.78);border:2px solid rgba(96,130,255,.55);border-radius:10px;padding:7px 10px;backdrop-filter:blur(2px)}
+  .hud-label{font-family:"Press Start 2P",monospace;font-size:8px;color:var(--cyan);letter-spacing:.1em}
+  .hud-big{font-family:"Press Start 2P",monospace;font-size:clamp(14px,2.6vw,20px);color:#fff;margin-top:4px}
+  .hud-sub{font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
+  .combo{color:var(--amber)}
+  .dash{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch;padding:10px 12px 2px;background:linear-gradient(180deg,#0a1030,#0d1438)}
+  .bars{background:rgba(4,8,28,.82);border:2px solid rgba(96,130,255,.55);border-radius:12px;padding:9px 11px}
+  .bar-row{display:grid;grid-template-columns:64px 1fr 86px;gap:8px;align-items:center;margin:5px 0}
+  .bar-name{font-family:"Press Start 2P",monospace;font-size:9px;color:#cfe2ff}
+  .bar-val{font-family:"Press Start 2P",monospace;font-size:10px;color:#fff;text-align:right}
+  .bar-track{position:relative;height:16px;background:#0a1030;border:2px solid #2b3a8f;border-radius:4px;overflow:hidden}
+  .bar-fill{position:absolute;inset:0;width:0%;background:repeating-linear-gradient(90deg,#22d3ee 0 8px,#0ea5c6 8px 10px)}
+  .bar-fill.rpm{background:repeating-linear-gradient(90deg,#2ee66b 0 8px,#17b84f 8px 10px)}
+  .bar-fill.rpm.hot{background:repeating-linear-gradient(90deg,#ffb020 0 8px,#ff7a1a 8px 10px)}
+  .bar-fill.rpm.red{background:repeating-linear-gradient(90deg,#ff4757 0 8px,#d61f38 8px 10px)}
+  .zone{position:absolute;top:0;bottom:0;background:rgba(46,230,107,.35);border-left:2px solid var(--green);border-right:2px solid var(--green);z-index:1}
+  .zone-label{position:absolute;top:-1px;transform:translateX(-50%);font-size:9px;font-weight:900;color:#baffd2;z-index:2;text-shadow:0 1px 2px #000}
+  .gear-box{background:rgba(4,8,28,.85);border:2px solid var(--amber);border-radius:12px;padding:7px 14px;text-align:center;min-width:86px}
+  .gear-num{font-family:"Press Start 2P",monospace;font-size:34px;color:#fff;line-height:1}
+  .gear-box .hud-label{color:var(--amber)}
+  .speed-num{font-family:"Press Start 2P",monospace;font-size:15px;color:#fff}
+  #popups{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .popup{position:absolute;left:50%;top:34%;transform:translate(-50%,0);font-weight:900;font-size:clamp(18px,4vw,30px);
+    color:#fff;text-shadow:2px 2px 0 #000,0 0 16px rgba(255,176,32,.8);animation:pop 1.15s ease-out forwards;white-space:nowrap;max-width:94vw}
+  .popup.sound{white-space:normal;text-align:center;font-size:clamp(13px,3.4vw,20px);line-height:1.5}
+  .popup.good{color:#baffd2;text-shadow:2px 2px 0 #000,0 0 16px rgba(46,230,107,.9)}
+  .popup.bad{color:#ffb3ba;text-shadow:2px 2px 0 #000,0 0 16px rgba(255,71,87,.9)}
+  .popup.sound{font-family:"Press Start 2P",monospace;color:var(--cyan);text-shadow:3px 3px 0 #000,0 0 20px rgba(34,211,238,.95)}
+  .popup.bang{color:#ffd500;font-size:clamp(26px,6vw,44px);text-shadow:3px 3px 0 #7a1f00,0 0 26px rgba(255,122,26,1),0 0 8px #fff}
+  @keyframes pop{0%{opacity:0;transform:translate(-50%,16px) scale(.8)}18%{opacity:1;transform:translate(-50%,0) scale(1.08)}100%{opacity:0;transform:translate(-50%,-52px) scale(1)}}
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;
+    background:linear-gradient(180deg,rgba(3,6,22,.72),rgba(3,6,22,.38) 55%,rgba(3,6,22,.08));text-align:center;padding:66px 18px 12px;line-height:1.45;overflow-y:auto}
+  .overlay[hidden]{display:none}
+  .overlay h2{margin:0;font-size:clamp(20px,4.4vw,36px);font-weight:900;text-shadow:3px 3px 0 #000}
+  .overlay p{margin:0;color:#dbe6ff;font-weight:700;max-width:560px}
+  .big-btn{background:linear-gradient(180deg,#ff5c9e,#e91e63);color:#fff;border:3px solid #ffd1e3;border-radius:14px;
+    padding:14px 30px;font-size:19px;font-weight:900;box-shadow:0 6px 0 #6d0b32,0 0 24px rgba(255,46,136,.5)}
+  .big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #6d0b32}
+  #resultOverlay{justify-content:center;padding-top:14px;background:rgba(3,6,22,.78)}
+  .count-num{font-family:"Press Start 2P",monospace;font-size:clamp(52px,12vw,96px);color:#fff;text-shadow:5px 5px 0 var(--pink),0 0 34px rgba(34,211,238,.8)}
+  .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(560px,100%)}
+  .result-cell{background:rgba(10,16,48,.9);border:2px solid var(--line);border-radius:12px;padding:10px 6px}
+  .result-cell .v{font-family:"Press Start 2P",monospace;font-size:17px;color:#fff;margin-top:5px}
+  .rank{font-family:"Press Start 2P",monospace;font-size:64px;color:var(--amber);text-shadow:4px 4px 0 #7a4b00,0 0 30px rgba(255,176,32,.8);line-height:1}
+  /* controls */
+  .controls{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr;gap:10px;padding:12px}
+  .ctl{border-radius:16px;border:3px solid;padding:14px 8px 11px;font-weight:900;font-size:18px;color:#fff;
+    box-shadow:0 6px 0 rgba(0,0,0,.55);touch-action:none;user-select:none;-webkit-user-select:none;line-height:1.25}
+  .ctl small{display:block;font-size:11px;font-weight:700;opacity:.85;margin-top:3px;font-family:"Press Start 2P",monospace;letter-spacing:.05em}
+  .ctl:active,.ctl.held{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.55);filter:brightness(1.25)}
+  .ctl-down{background:linear-gradient(180deg,#33479e,#1c2a66);border-color:#7d97ff}
+  .ctl-up{background:linear-gradient(180deg,#f5a623,#d97c06);border-color:#ffe1a8;color:#2a1800}
+  .ctl-gas{background:linear-gradient(180deg,#2ee66b,#0da344);border-color:#baffd2;color:#04240f;font-size:22px}
+  .ctl-brake{background:linear-gradient(180deg,#ff5c6c,#d61f38);border-color:#ffc2c9}
+  .hint{padding:0 14px 13px;color:var(--muted);font-size:13px;font-weight:700;text-align:center;line-height:1.7}
+  kbd{background:#1a2560;border:1px solid #4356b8;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font-family:"Press Start 2P",monospace;font-size:10px;color:#fff}
+  /* side panel */
+  .side{display:flex;flex-direction:column;gap:12px}
+  .panel{padding:14px}
+  .panel h3{margin:0 0 10px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
+  .panel h3 .tag{font-family:"Press Start 2P",monospace;font-size:8px;color:var(--cyan);border:1px solid var(--cyan);border-radius:5px;padding:3px 6px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{background:#0a1030;border:2px solid var(--line);color:var(--muted);border-radius:12px;padding:10px 6px;font-weight:900;font-size:15px;line-height:1.35}
+  .seg button .snd{display:block;font-family:"Press Start 2P",monospace;font-size:12px;margin-top:4px}
+  .seg button[aria-pressed="true"]{color:#fff;border-color:var(--cyan);background:linear-gradient(180deg,#173a5e,#0e2440);box-shadow:0 0 16px rgba(34,211,238,.35)}
+  .seg button[aria-pressed="true"] .snd{color:var(--cyan)}
+  .seg button.surge[aria-pressed="true"]{border-color:var(--pink);background:linear-gradient(180deg,#4d1030,#2c0a20);box-shadow:0 0 16px rgba(255,46,136,.4)}
+  .seg button.surge[aria-pressed="true"] .snd{color:#ff7ab5}
+  .status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .status-cell{background:#0a1030;border:2px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
+  .status-cell .k{font-size:11px;color:var(--muted);font-weight:900}
+  .status-cell .v{font-weight:900;font-size:15px;margin-top:3px;color:#fff}
+  .status-cell .v.on{color:var(--green)} .status-cell .v.warn{color:var(--amber)} .status-cell .v.hot{color:var(--red)}
+  .goal{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:9px 0;border-bottom:1px dashed #26337a}
+  .goal:last-child{border-bottom:none}
+  .goal .g-name{font-weight:900;font-size:14px}
+  .goal .g-prog{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--cyan)}
+  .goal .g-bar{grid-column:1/-1;height:9px;background:#0a1030;border:1px solid #2b3a8f;border-radius:4px;overflow:hidden}
+  .goal .g-fill{height:100%;width:0%;background:repeating-linear-gradient(90deg,#ffb020 0 7px,#e08a00 7px 9px);transition:width .3s}
+  .goal.done .g-name{color:var(--green)} .goal.done .g-fill{background:repeating-linear-gradient(90deg,#2ee66b 0 7px,#17b84f 7px 9px)}
+  .goal .g-bonus{grid-column:1/-1;font-size:12px;color:var(--muted);font-weight:700}
+  /* learn / compare */
+  .wide-panel{padding:16px;grid-column:1/-1}
+  body[data-mode="learn"] .controls,body[data-mode="compare"] .controls,
+  body[data-mode="learn"] .hint,body[data-mode="compare"] .hint{display:none}
+  .wide-panel[hidden]{display:none}
+  .step-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .step-dots{display:flex;gap:6px}
+  .dot{width:26px;height:10px;border-radius:3px;background:#1a2560;border:1px solid #4356b8;padding:0;min-height:10px}
+  .dot.on{background:var(--cyan);box-shadow:0 0 10px rgba(34,211,238,.8)}
+  .step-title{font-size:clamp(19px,3.4vw,26px);font-weight:900;margin:12px 0 6px}
+  .step-body{color:#dbe6ff;line-height:1.85;font-size:16px;max-width:820px}
+  .step-body b{color:var(--amber)} .step-body .c{color:var(--cyan);font-weight:900} .step-body .p{color:#ff7ab5;font-weight:900}
+  .step-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .nav-btn{background:var(--panel2);color:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 22px;font-weight:900;font-size:15px;box-shadow:0 4px 0 #04061a}
+  .nav-btn.primary{background:linear-gradient(180deg,#1b6ea8,#0f4c7a);border-color:var(--cyan)}
+  .nav-btn:disabled{opacity:.4;cursor:default}
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .wave-card{background:#0a1030;border:2px solid var(--line);border-radius:14px;padding:14px}
+  .wave-card h4{margin:0;font-size:17px;font-weight:900}
+  .wave-card .snd{font-family:"Press Start 2P",monospace;font-size:15px;margin:6px 0}
+  .wave-card.ptsss .snd{color:var(--cyan)} .wave-card.stu .snd{color:#ff7ab5}
+  .wave-card p{color:#c9d6ff;line-height:1.75;font-size:14px;margin:8px 0 12px}
+  .wave-card canvas{width:100%;height:auto;display:block;background:#05081c;border:1px solid #26337a;border-radius:8px}
+  .play-btn{width:100%;border-radius:12px;padding:13px;font-weight:900;font-size:16px;color:#fff;border:3px solid;box-shadow:0 5px 0 rgba(0,0,0,.5)}
+  .play-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.5)}
+  .play-ptsss{background:linear-gradient(180deg,#0ea5c6,#07708c);border-color:#a5f3fc}
+  .play-stu{background:linear-gradient(180deg,#e91e63,#a30f45);border-color:#ffc2dd}
+  .verdict{margin-top:12px;background:rgba(255,176,32,.1);border:2px solid rgba(255,176,32,.55);border-radius:12px;padding:13px 15px;line-height:1.8;color:#ffe9bd;font-weight:700}
+  /* garage / car select */
+  .garage{margin-bottom:12px;padding:12px 14px}
+  .garage-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .garage-head h2{margin:0;font-size:18px;font-weight:900}
+  .garage-head .cur{color:var(--amber);font-weight:900}
+  .garage-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+  .garage.collapsed .garage-grid{display:none}
+  .spec-check{margin-top:12px;background:#0a1030;border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+  .spec-check summary{cursor:pointer;font-weight:900;font-size:15px;color:#8fd8ff;padding:4px 0}
+  .spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+  .spec-card{background:rgba(20,28,72,.65);border:1px solid #26337a;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.75;color:#c9d6ff;font-weight:700}
+  .spec-card h4{margin:0 0 4px;font-size:14px;color:#fff}
+  .spec-card b{color:#ffd500}
+  .spec-card a{color:#7dd3fc}
+  .spec-note{font-size:12px;color:var(--muted);font-weight:700;line-height:1.7;margin-top:10px}
+  .car-card{background:#0a1030;border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:5px}
+  .car-card canvas{width:100%;height:auto;display:block;background:linear-gradient(180deg,#131a52,#0a0f3d 70%,#161a33);border:1px solid #26337a;border-radius:8px;image-rendering:pixelated}
+  .car-name{font-weight:900;font-size:16px;line-height:1.3}
+  .car-engine{font-family:"Press Start 2P",monospace;font-size:9px;color:var(--cyan);line-height:1.7}
+  .car-sound{font-size:12.5px;color:#c9d6ff;font-weight:700;line-height:1.55;min-height:3.1em}
+  .spec{display:grid;grid-template-columns:44px 1fr 34px;gap:6px;align-items:center;font-size:11px;font-weight:900;color:var(--muted)}
+  .spec .track{height:8px;background:#05081c;border:1px solid #2b3a8f;border-radius:3px;overflow:hidden}
+  .spec .fill{height:100%}
+  .car-acoustic{font-size:11.5px;color:#8fd8ff;font-weight:700;line-height:1.6;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);border-radius:8px;padding:6px 8px}
+  .car-meta{font-size:12px;color:var(--muted);font-weight:700;line-height:1.6}
+  .car-meta b{color:#fff}
+  .car-actions{display:grid;grid-template-columns:1.2fr 1fr;gap:7px;margin-top:auto;padding-top:6px}
+  .car-actions button{border-radius:10px;padding:9px 4px;font-weight:900;font-size:14px;border:2px solid var(--line);background:var(--panel2);color:#fff}
+  .car-card.selected{border-color:var(--amber);box-shadow:0 0 18px rgba(255,176,32,.4)}
+  .car-card.selected .pick-btn{background:linear-gradient(180deg,#f5a623,#d97c06);color:#2a1800;border-color:#ffe1a8}
+  .seg button:disabled{opacity:.38;cursor:not-allowed}
+  .bov-note{font-size:12.5px;color:#ffe9bd;font-weight:700;line-height:1.65;margin-top:9px;display:none}
+  .als-row{margin-top:10px;background:rgba(255,122,26,.12);border:2px solid #ff7a1a;border-radius:12px;padding:10px}
+  .als-row[hidden]{display:none}
+  .als-btns{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+  .als-btns button{border-radius:10px;padding:11px 6px;font-weight:900;font-size:15px;border:2px solid #ffd500;background:linear-gradient(180deg,#b34700,#7a2d00);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.5)}
+  .als-btns button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+  .als-btns button[aria-pressed="false"]{background:#0a1030;border-color:var(--line);color:var(--muted)}
+  .als-hint{font-size:12.5px;color:#ffe9bd;font-weight:700;line-height:1.65;margin-top:8px}
+  @media (max-width:1100px){.garage-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:640px){.garage-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:480px){.garage-grid{grid-template-columns:repeat(2,1fr);gap:7px}.car-name{font-size:14px}.car-sound{min-height:0}.spec{grid-template-columns:36px 1fr 28px}}
+  @media (orientation:landscape) and (max-height:540px){.garage-grid{grid-template-columns:repeat(5,1fr)}.car-sound,.car-meta{display:none}}
+  footer a{color:#7dd3fc}
+  footer{color:#5f71c4;font-size:12px;text-align:center;margin-top:16px;line-height:1.8;font-weight:700}
+  @media (max-width:980px){
+    .layout{display:flex;flex-direction:column}
+    .stage-card{order:1;width:100%}
+    .wide-panel{order:2;width:100%}
+    .side{order:3;width:100%}
+  }
+  @media (max-width:640px){
+    .wrap{padding:10px 8px 22px}
+    .tabs{grid-template-columns:repeat(4,1fr);gap:6px}
+    .tab{font-size:13px;padding:9px 2px}
+    .controls{grid-template-columns:1fr 1fr 1.3fr 1fr;gap:7px;padding:10px}
+    .ctl{font-size:15px;padding:16px 4px 13px;border-radius:14px}
+    .ctl-gas{font-size:19px}
+    .bar-row{grid-template-columns:46px 1fr 68px;gap:6px}
+    .gear-box{min-width:64px;padding:5px 8px}.gear-num{font-size:26px}
+    .hud-box{padding:5px 8px}
+    .compare-grid{grid-template-columns:1fr}
+    .result-grid{grid-template-columns:repeat(3,1fr)}
+    .hint{display:none}
+    .overlay{padding:56px 12px 8px;gap:7px}
+    .overlay p{font-size:13.5px;line-height:1.6}
+    .overlay .overlay-hint{display:none}
+    .big-btn{padding:11px 24px;font-size:17px}
+    .rank{font-size:42px}
+    .result-cell{padding:7px 4px}.result-cell .v{font-size:13px}
+    .title{text-shadow:2px 2px 0 var(--pink),-1px -1px 0 rgba(34,211,238,.75)}
+  }
+  .stage-card:fullscreen{background:#060918;overflow-y:auto;border:none;border-radius:0}
+  .stage-card:fullscreen .stage canvas{max-height:62vh;object-fit:contain;background:#05081c}
+  @media (orientation:landscape) and (max-height:540px){
+    .wrap{padding:6px 10px 14px}
+    header{margin:0 0 6px}
+    .title{font-size:19px}
+    .subtitle{display:none}
+    .tabs{margin-bottom:8px}
+    .tab{padding:6px 4px;font-size:13px}
+    .tab small{display:none}
+    .layout{grid-template-columns:minmax(0,1fr) 300px;gap:8px}
+    .controls{padding:8px;gap:8px}
+    .ctl{padding:10px 4px 8px;font-size:15px}
+    .ctl-gas{font-size:17px}
+    .hint{display:none}
+    .dash{padding:7px 10px 0}
+    footer{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.popup{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="title"><span class="q">¿</span>PTSSS <span class="q">O</span> STU-TU-TU<span class="q">?</span></div>
+      <div class="subtitle">聯合製作遊戲 · JDM 四大天王 + F1 RB21 紅牛 — 選一台車，<b>五種引擎聲依點火頻率重做、盲聽可分辨</b>，踩油門、放油門、綠區換檔拿連擊</div>
+    </div>
+    <div class="head-actions">
+      <button class="chip-btn" id="muteBtn" type="button">🔊 音效開</button>
+      <button class="chip-btn" id="restartBtn" type="button">↻ 重新開始</button>
+      <button class="chip-btn" id="fsBtn" type="button">⛶ 全螢幕</button>
+    </div>
+  </header>
+
+  <section class="card garage" id="garage" aria-label="選車">
+    <div class="garage-head">
+      <h2>🏎️ JDM 四大天王 + F1 RB21 · 選你的車 <span class="cur" id="curCarLabel"></span></h2>
+      <button class="chip-btn" id="garageToggle" type="button">收合選車 ▲</button>
+    </div>
+    <div class="garage-grid" id="garageGrid"></div>
+    <details class="spec-check">
+      <summary>📐 聲音查證數據 — 五顆引擎規格與聲學參數（點開核對來源）</summary>
+      <div class="spec-grid">
+        <div class="spec-card"><h4>RB26DETT · GT-R</h4>
+          2,568cc 直列六缸 · 並聯雙渦輪（陶瓷葉輪）· 六喉獨立節氣門 ITB<br>
+          點火順序 1-5-3-6-2-4，每轉 <b>3 次</b>、間隔 120°<br>
+          紅線 8,000 轉 → 排氣基頻 <b>400Hz</b><br>
+          遊戲對應：基頻＝轉速÷60×3，亮金屬諧波＋六喉獨立節氣門進氣聲＋雙渦輪失諧哨音對<br>
+          來源：<a href="https://projectjdm.org/blog/engine-rb26dett-deep-dive" target="_blank" rel="noopener">規格</a> · <a href="https://getcarsounds.com/engines/inline-6/" target="_blank" rel="noopener">直六聲學</a></div>
+        <div class="spec-card"><h4>2JZ-GTE · Supra</h4>
+          2,997cc 直列六缸（86×86mm）· <b>序貫</b>雙渦輪，第二顆約 4,000 轉介入<br>
+          每轉 <b>3 次</b>點火；紅線各來源 6,800–7,200，遊戲採 7,000 → 基頻 <b>350Hz</b><br>
+          遊戲對應：暗厚諧波＋1.5 階缸組脈衝＋深脈衝顆粒，哨音在 4,000 轉階梯上升，STU 最深長<br>
+          來源：<a href="https://www.toyotasupramarket.co.uk/2jz-engine-guide.html" target="_blank" rel="noopener">序貫渦輪</a> · <a href="https://enginetechspecs.com/toyota_2jz_gte_technical_data.html" target="_blank" rel="noopener">規格</a></div>
+        <div class="spec-card"><h4>13B-REW · RX-7</h4>
+          1,308cc 雙轉子（2×654cc）· 序貫雙渦輪，第二顆約 4,500 轉介入<br>
+          每轉子每轉點火 1 次 → 每轉 <b>2 次</b>；紅線 8,000 → 基頻 <b>267Hz</b><br>
+          排氣口瞬開、脈衝陡峭 → 高諧波蜂鳴；brap 來自改裝加大氣口重疊，遊戲採用此經典聲<br>
+          來源：<a href="https://projectjdm.org/blog/engine-13b-rew-deep-dive" target="_blank" rel="noopener">規格</a> · <a href="https://getcarsounds.com/engines/rotary/" target="_blank" rel="noopener">轉子聲學</a></div>
+        <div class="spec-card"><h4>C32B · NSX</h4>
+          3,179cc <b>90° V6</b> 自然進氣 · 紅線 8,000 → 基頻 <b>400Hz</b><br>
+          VVIS 進氣蝶閥 4,600–4,900 轉開啟；<b>VTEC 5,800 轉</b>切高角度凸輪（Honda 官方）<br>
+          遊戲對應：兩段進氣切換，VTEC 後諧波波形整組換掉＋進氣咆哮暴增<br>
+          來源：<a href="https://hondanews.com/en-US/releases/2002-acura-nsx-powertrain?l=en-US&amp;mode=print" target="_blank" rel="noopener">Honda 官方</a> · <a href="https://projectjdm.org/blog/engine-c32b-nsx-deep-dive" target="_blank" rel="noopener">規格</a></div>
+        <div class="spec-card"><h4>3.0L V10 · RB21</h4>
+          十缸四行程，每轉 <b>5 次</b>點火、間隔 72°；怠速約 4,500<br>
+          紅線 <b>19,000 轉</b> → 基頻 <b>1,583Hz</b>，5／10／15 階諧波主導<br>
+          遊戲對應：基頻＝轉速÷60×5＋八度階層，收油偏時點火砰！砰！砰！<br>
+          來源：<a href="https://brul.app/engines/race-v10" target="_blank" rel="noopener">V10 聲學</a> · <a href="https://10015.io/tools/f1-engine-sound-simulator" target="_blank" rel="noopener">F1 引擎史</a></div>
+      </div>
+      <div class="spec-note">合成公式：排氣基頻 ＝ 轉速 ÷ 60 × 每轉點火次數（直六/V6＝3、雙轉子＝2、V10＝5）。每台的諧波配方、濾波、脈衝顆粒、進氣聲與渦輪哨音型式（並聯／序貫／無）都依上表分別製作，不是同一套參數微調。STU-TU-TU 為壓縮機喘振：收油後高壓空氣逆流回衝壓縮葉輪（<a href="https://goldfarbinc.com/blogs/news/what-is-turbo-flutter" target="_blank" rel="noopener" style="color:#7dd3fc">原理來源</a>），三台渦輪車依管路共振頻率分別調校：Supra 最低最長、GT-R 中高、RX-7 最高。</div>
+    </details>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="模式">
+    <button class="tab" role="tab" data-mode="challenge" aria-selected="true" type="button">🏁 挑戰模式<small>CHALLENGE</small></button>
+    <button class="tab" role="tab" data-mode="free" aria-selected="false" type="button">🌃 自由玩<small>FREE DRIVE</small></button>
+    <button class="tab" role="tab" data-mode="learn" aria-selected="false" type="button">🔧 原理講解<small>HOW IT WORKS</small></button>
+    <button class="tab" role="tab" data-mode="compare" aria-selected="false" type="button">🔊 聲音對比<small>PTSSS VS STU</small></button>
+  </nav>
+
+  <div class="layout">
+    <section class="card stage-card">
+      <div class="stage">
+        <canvas id="game" class="pixel" width="480" height="270" aria-label="夜間城市賽車遊戲畫面"></canvas>
+        <div class="hud">
+          <div class="hud-top">
+            <div class="hud-box">
+              <div class="hud-label">SCORE</div>
+              <div class="hud-big" id="hudScore">0</div>
+              <div class="hud-sub">連擊 <span class="combo" id="hudCombo">x1</span> · <span id="hudDist">0 m</span></div>
+            </div>
+            <div class="hud-box" style="text-align:right">
+              <div class="hud-label" id="hudTimeLabel">TIME</div>
+              <div class="hud-big" id="hudTime">75.0</div>
+              <div class="hud-sub"><span class="speed-num" id="hudSpeed">0</span> km/h</div>
+            </div>
+          </div>
+        </div>
+        <div id="popups"></div>
+        <div class="overlay" id="startOverlay">
+          <h2>🏁 75 秒渦輪挑戰</h2>
+          <p id="startCarLine"></p>
+          <p>按住<b style="color:#2ee66b">油門</b>拉轉，RPM 綠區<b style="color:#ffb020">換檔</b>拿連擊，放油門聽它的聲音！</p>
+          <button class="big-btn" id="startBtn" type="button">▶ 開始挑戰</button>
+          <p class="overlay-hint" style="font-size:13px;color:#9fb0e8">也可以先按住油門空催、放開聽聲音，再按開始</p>
+        </div>
+        <div class="overlay" id="countOverlay" hidden><div class="count-num" id="countNum">3</div></div>
+        <div class="overlay" id="resultOverlay" hidden>
+          <div class="rank" id="rankLetter">S</div>
+          <h2 id="resultTitle">挑戰完成！</h2>
+          <div class="result-grid">
+            <div class="result-cell"><div class="hud-label">SCORE</div><div class="v" id="rScore">0</div></div>
+            <div class="result-cell"><div class="hud-label">PERFECT</div><div class="v" id="rPerfect">0</div></div>
+            <div class="result-cell"><div class="hud-label">TOP SPEED</div><div class="v" id="rTop">0</div></div>
+            <div class="result-cell"><div class="hud-label">DISTANCE</div><div class="v" id="rDist">0m</div></div>
+            <div class="result-cell"><div class="hud-label" id="rBlowLabel">BLOW-OFF</div><div class="v" id="rBlow">0</div></div>
+            <div class="result-cell"><div class="hud-label">MAX COMBO</div><div class="v" id="rCombo">x1</div></div>
+          </div>
+          <button class="big-btn" id="againBtn" type="button">↻ 再來一局</button>
+        </div>
+      </div>
+      <div class="dash">
+          <div class="dash-inner" style="display:contents">
+            <div class="bars">
+              <div class="bar-row">
+                <div class="bar-name">RPM</div>
+                <div class="bar-track">
+                  <div class="zone" id="rpmZone"></div>
+                  <div id="redlineTick" style="position:absolute;top:0;bottom:0;width:3px;background:#ff4757;z-index:2"></div>
+                  <div class="zone-label" id="rpmZoneLabel">換檔區</div>
+                  <div class="bar-fill rpm" id="rpmFill"></div>
+                </div>
+                <div class="bar-val" id="rpmVal">950</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name" id="boostName">TURBO</div>
+                <div class="bar-track"><div class="bar-fill" id="boostFill"></div></div>
+                <div class="bar-val" id="boostVal">0.00 bar</div>
+              </div>
+            </div>
+            <div class="gear-box">
+              <div class="hud-label">GEAR</div>
+              <div class="gear-num" id="gearNum">1</div>
+            </div>
+          </div>
+      </div>
+      <div class="controls">
+        <button class="ctl ctl-down" id="btnDown" type="button">▼ 降檔<small>Q / ↓檔</small></button>
+        <button class="ctl ctl-up" id="btnUp" type="button">▲ 換檔<small>E / SPACE</small></button>
+        <button class="ctl ctl-gas" id="btnGas" type="button">油門<small>HOLD · W / ↑</small></button>
+        <button class="ctl ctl-brake" id="btnBrake" type="button">煞車<small>S / ↓</small></button>
+      </div>
+      <div class="hint">鍵盤：<kbd>W</kbd>/<kbd>↑</kbd> 油門（按住）· <kbd>E</kbd>/<kbd>Space</kbd> 換檔 · <kbd>Q</kbd> 降檔 · <kbd>S</kbd>/<kbd>↓</kbd> 煞車 · <kbd>B</kbd> 切換洩壓閥 · <kbd>M</kbd> 靜音<br>訣竅：轉速進綠區再換檔（每台車綠區不同）；增壓越高放油門越大聲。鍵盤 <kbd>1</kbd>–<kbd>5</kbd> 直接換車。NSX 無渦輪，衝過 5,800 轉觸發 VTEC！RB21 是 8 檔、紅線 19,000 轉 V10 尖嘯，<b style="color:#ffd500">偏時點火預設開啟</b>：拉高轉放油門／降檔／換檔就砰！砰！砰！（開關與試爆在右側面板）</div>
+    </section>
+
+    <aside class="side">
+      <section class="card panel">
+        <h3>洩壓方式 <span class="tag">BLOW-OFF</span></h3>
+        <div class="seg">
+          <button id="modeBov" type="button" aria-pressed="true">有洩壓閥<span class="snd">PTSSS</span></button>
+          <button id="modeSurge" class="surge" type="button" aria-pressed="false">無洩壓閥<span class="snd">STU-TU-TU</span></button>
+        </div>
+        <div class="bov-note" id="bovNote"></div>
+        <div class="als-row" id="alsRow" hidden>
+          <div class="als-btns">
+            <button id="alsToggle" type="button" aria-pressed="true">💥 偏時點火：開</button>
+            <button id="alsTest" type="button">▶ 試爆砰砰砰</button>
+          </div>
+          <div class="als-hint">RB21 專屬偏時點火（ALS）：按住<b>油門</b>拉高轉 → <b>放開油門</b>、<b>降檔</b>或<b>換檔</b>，排氣就會砰！砰！砰！噴火。轉速越高，越響、越密。先按「試爆」確認聽得到。</div>
+        </div>
+        <div class="status-grid">
+          <div class="status-cell"><div class="k">節氣門</div><div class="v" id="stThrottle">關閉</div></div>
+          <div class="status-cell"><div class="k" id="stValveK">洩壓閥</div><div class="v" id="stValve">關閉</div></div>
+          <div class="status-cell"><div class="k" id="stPressureK">進氣管壓力</div><div class="v" id="stPressure">0.00 bar</div></div>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <h3>渦輪剖面即時動畫 <span class="tag">CUTAWAY</span></h3>
+        <canvas id="cutaway" class="pixel" width="480" height="330" aria-label="渦輪增壓器剖面動畫"></canvas>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;font-weight:900;color:#c9d6ff">
+          <span><span style="color:#ff8c2e">●</span> 廢氣（推動葉輪）</span>
+          <span><span style="color:#38bdf8">●</span> 壓縮空氣（進引擎）</span>
+          <span><span style="color:#e2f4ff">●</span> 洩壓排出</span>
+        </div>
+      </section>
+
+      <section class="card panel" id="goalsPanel">
+        <h3>關卡目標 <span class="tag">MISSIONS</span></h3>
+        <div id="goals"></div>
+      </section>
+    </aside>
+  <section class="card wide-panel" id="learnPanel" hidden>
+    <div class="step-head">
+      <h3 style="margin:0;font-size:18px;font-weight:900">🔧 渦輪原理一步一步看 <span style="color:#9fb0e8;font-size:13px">（剖面圖會跟著示範）</span></h3>
+      <div class="step-dots" id="stepDots"></div>
+    </div>
+    <div class="step-title" id="stepTitle"></div>
+    <div class="step-body" id="stepBody"></div>
+    <div class="step-nav">
+      <button class="nav-btn" id="stepPrev" type="button">← 上一步</button>
+      <button class="nav-btn primary" id="stepNext" type="button">下一步 →</button>
+      <button class="nav-btn" id="stepSound" type="button" hidden>🔊 播放聲音</button>
+    </div>
+  </section>
+
+  <section class="card wide-panel" id="comparePanel" hidden>
+    <h3 style="margin:0 0 4px;font-size:18px;font-weight:900">🔊 同一台車，兩種聲音（目前車輛的音色）</h3>
+    <p style="color:#9fb0e8;font-weight:700;margin:0 0 10px">一樣是放開油門、一樣的增壓壓力，差別只在那股被困住的空氣往哪裡去。看波形、聽聲音：</p>
+    <div class="compare-grid">
+      <div class="wave-card ptsss">
+        <h4>有洩壓閥（BOV）</h4>
+        <div class="snd">PTSSS——</div>
+        <canvas id="wavePtsss" width="520" height="130"></canvas>
+        <p>洩壓閥打開，壓縮空氣從閥門<b>一次順暢排出</b>，像打開汽水瓶蓋「嘶——」的一聲長音。波形是一條平滑衰減的噪聲，葉輪不受衝擊，渦輪保持轉速，下一腳油門反應快。</p>
+        <button class="play-btn play-ptsss" id="playPtsss" type="button">▶ 播放 PTSSS</button>
+      </div>
+      <div class="wave-card stu">
+        <h4>無洩壓閥（壓縮機喘振）</h4>
+        <div class="snd">STU-TU-TU-TU</div>
+        <canvas id="waveStu" width="520" height="130"></canvas>
+        <p>空氣無路可逃，<b>回衝壓縮葉輪</b>，被葉片一刀一刀切碎，發出連續短促的「STU-TU-TU」啾鳴——一開始又密又高，隨著渦輪轉速掉下來，脈衝越來越疏、音高越來越低。波形是一串間隔漸寬、逐漸變矮的脈衝。聲音很帥，但葉輪每次都被逆流打擊，長期會傷軸承與葉片。</p>
+        <button class="play-btn play-stu" id="playStu" type="button">▶ 播放 STU-TU-TU</button>
+      </div>
+    </div>
+    <div class="verdict">🏆 結論：<b>PTSSS 是「正確洩壓」</b>，保護渦輪又保持反應；<b>STU-TU-TU 是「壓縮機喘振」</b>，是空氣回衝葉輪的聲音。很多改裝車故意拆掉洩壓閥就為了這個聲浪——帥歸帥，代價是渦輪壽命。回到挑戰模式，兩種都試著連續觸發看看吧！（例外：NSX 是自然進氣 VTEC，沒有渦輪也沒有洩壓聲，它的招牌是 5,800 轉切換後的進氣咆哮；RB21 是 19,000 轉自然進氣 V10，沒有洩壓聲——它的招牌是尖嘯加收油砰！砰！砰！回火。）</div>
+  </section>
+
+  </div>
+
+  <footer>像素風夜間東京 · JDM 四大天王 + F1 RB21（自有像素繪製）· 五種引擎聲依點火頻率與諧波結構即時合成，盲聽可分辨<br>
+聲學參數來源：<a href="https://getcarsounds.com/engines/inline-6/" target="_blank" rel="noopener">直六點火頻率</a> ·
+<a href="https://getcarsounds.com/engines/rotary/" target="_blank" rel="noopener">轉子引擎聲學</a> ·
+<a href="https://hondanews.com/en-US/releases/2002-acura-nsx-powertrain?l=en-US&amp;mode=print" target="_blank" rel="noopener">Honda NSX VTEC／VVIS</a> ·
+<a href="https://brul.app/engines/race-v10" target="_blank" rel="noopener">F1 V10 聲學</a> ·
+<a href="https://goldfarbinc.com/blogs/news/what-is-turbo-flutter" target="_blank" rel="noopener">壓縮機喘振</a><br>
+建議開聲音玩，手機橫向畫面最大</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var lerp=function(a,b,t){return a+(b-a)*t};
+
+
+/* ============ JDM 四大天王 ============ */
+var CARS=[
+ {id:"gtr", name:"Skyline GT-R", sub:"R34 世代 · 四驅戰神", engine:"RB26DETT 直列六缸雙渦輪",
+  sound:"聲浪：尖銳順滑的直六咆哮，雙渦輪哨音最明顯，洩壓是高頻短促的 PTSSS。",
+  meta:"280 PS · ATTESA 四輪驅動 · 紅線 <b>8,000</b> rpm",
+  color:{body:"#2456e6",dark:"#173a9e",light:"#5b8cff",deep:"#0f2a73",accent:"#e8ecff",wheel:"#c7d2e8",glow:"rgba(34,211,238,.28)"},
+  wing:"gtr", tail:"quad", profile:"gtr",
+  idle:950, redline:8000, maxRpm:8400, perfectLo:6900, perfectHi:7600,
+  accel:1.06, topScale:1.0, gearDrop:.66, rpmRate:1.05,
+  na:false, boostMax:1.25, boostFrom:2500, spool:2.6, whistleGain:.030,
+  specs:[["加速",88],["極速",86],["增壓",82]], specNote:"雙小渦輪反應快，增壓來得早",
+  acoustics:"聲學：直六每轉點火 3 次，8,000 轉排氣基頻 400Hz；六喉獨立節氣門進氣聲＋並聯雙渦輪高頻哨音，尖銳金屬感",
+  audio:{pulses:3,wave:[1,.55,.42,.30,.22,.16,.10,.07],core2Mode:"detune",core2Gain:.34,core2Cents:6,
+         subOrder:1.5,subGain:.16,lpBase:950,lpMul:.55,formant:1150,formantMul:.18,formantGain:5,shelf:7,drive:16,
+         pulseDepth:.10,pulseWave:"sine",intakeFreq:1750,intakeMul:.24,intakeGain:.055,intakeQ:1.1,
+         exhFreq:950,exhMul:.10,exhGain:.10,vol:1.0,
+         whistle:{type:"parallel",base:3300,span:3900,gain:.034,twin:.62}},
+  blow:{ptHi:9500,ptLo:3800,ptDur:.42,ptBody:1500,ptBodyGain:.10,stuPitch:1.25,stuAdd:0,stuGap:.82,stuFormants:[720,2400,5600]}},
+ {id:"supra", name:"Supra", sub:"A80 世代 · 直線怪物", engine:"2JZ-GTE 直列六缸雙渦輪",
+  sound:"聲浪：低沉厚實、排氣渾厚有壓迫感；無洩壓閥時的 STU-TU-TU 最經典、最長最深。",
+  meta:"280 PS · 後輪驅動 · 紅線 <b>7,000</b> rpm",
+  color:{body:"#c8102e",dark:"#8f0a20",light:"#ff5c6c",deep:"#5e0614",accent:"#1c1f2e",wheel:"#e8c87a",glow:"rgba(255,46,88,.30)"},
+  wing:"hoop", tail:"cluster", profile:"supra",
+  idle:900, redline:7000, maxRpm:7400, perfectLo:6000, perfectHi:6650,
+  accel:1.13, topScale:1.07, gearDrop:.63, rpmRate:.96,
+  na:false, boostMax:1.5, boostFrom:3000, spool:1.55, whistleGain:.018,
+  specs:[["加速",92],["極速",95],["增壓",97]], specNote:"渦輪遲滯明顯，但增壓一來最猛",
+  acoustics:"聲學：直六每轉點火 3 次，7,000 轉基頻 350Hz；3.0L 排氣脈衝厚重低沉，序貫雙渦輪約 4,000 轉第二顆介入，STU-TU-TU 最深最長",
+  audio:{pulses:3,wave:[1,.30,.11,.05,.02,0,0,0],core2Mode:"half",core2Gain:.52,core2Cents:0,
+         subOrder:1.5,subGain:.55,lpBase:400,lpMul:.22,formant:430,formantMul:.06,formantGain:7,shelf:-5,drive:34,
+         pulseDepth:.34,pulseWave:"triangle",intakeFreq:620,intakeMul:.08,intakeGain:.06,intakeQ:.8,
+         exhFreq:380,exhMul:.05,exhGain:.17,vol:1.16,
+         whistle:{type:"sequential",base:2050,span:2300,gain:.017,stepRpm:4000,stepHz:950,stepGain:1.7}},
+  blow:{ptHi:5200,ptLo:1400,ptDur:.95,ptBody:520,ptBodyGain:.30,stuPitch:.72,stuAdd:4,stuGap:1.18,stuFormants:[380,950,2600]}},
+ {id:"rx7", name:"RX-7", sub:"FD 世代 · 轉子傳奇", engine:"13B-REW 雙轉子雙渦輪",
+  sound:"聲浪：怠速 brap-brap 抖動，高轉蜂鳴尖嘯；放油門常回火放炮、噴火。",
+  meta:"280 PS · 後輪驅動 · 紅線 <b>8,000</b> rpm",
+  color:{body:"#f5b800",dark:"#c78f00",light:"#ffe066",deep:"#7a5600",accent:"#1c1f2e",wheel:"#39415e",glow:"rgba(255,176,32,.32)"},
+  wing:"low", tail:"oval", profile:"rx7",
+  idle:1100, redline:8000, maxRpm:8400, perfectLo:7000, perfectHi:7700,
+  accel:1.02, topScale:.97, gearDrop:.68, rpmRate:1.16,
+  na:false, boostMax:1.15, boostFrom:2800, spool:2.0, whistleGain:.022,
+  specs:[["加速",84],["極速",83],["增壓",76]], specNote:"車身最輕、轉速爬最快，高轉才是主場",
+  acoustics:"聲學：雙轉子每轉點火 2 次，8,000 轉基頻 267Hz；排氣口瞬間開啟、脈衝陡峭高諧波多，所以蜂鳴尖嘯，怠速 brap-brap、收油回火",
+  audio:{pulses:2,wave:[1,.82,.66,.55,.45,.36,.28,.21],core2Mode:"detune",core2Gain:.42,core2Cents:9,
+         subOrder:1,subGain:.07,lpBase:1150,lpMul:.72,formant:1950,formantMul:.20,formantGain:6,shelf:9,drive:11,
+         pulseDepth:.30,pulseWave:"square",intakeFreq:1350,intakeMul:.20,intakeGain:.042,intakeQ:1.4,
+         exhFreq:1500,exhMul:.16,exhGain:.12,vol:.96,brap:1,
+         whistle:{type:"sequential",base:2700,span:3000,gain:.020,stepRpm:4500,stepHz:700,stepGain:1.45}},
+  blow:{ptHi:8200,ptLo:3000,ptDur:.5,ptBody:1100,ptBodyGain:.12,stuPitch:1.45,stuAdd:1,stuGap:.8,stuFormants:[850,2900,6400]}},
+ {id:"nsx", name:"NSX", sub:"NA 世代 · 中置 V6", engine:"C32B V6 自然進氣 VTEC",
+  sound:"聲浪：無渦輪、無洩壓。5,800 轉 VTEC 切換後聲浪驟變尖銳，進氣咆哮一路衝上紅線。",
+  meta:"280 PS · 中置引擎後驅 · 紅線 <b>8,000</b> rpm · VTEC 5,800",
+  color:{body:"#e8ecf2",dark:"#b9c2d4",light:"#ffffff",deep:"#5a6478",accent:"#14161f",wheel:"#e8ecff",glow:"rgba(190,220,255,.30)"},
+  wing:"lip", tail:"bar", profile:"nsx",
+  idle:900, redline:8000, maxRpm:8400, perfectLo:7200, perfectHi:7850,
+  accel:.98, topScale:1.02, gearDrop:.70, rpmRate:1.08,
+  na:true, boostMax:0, boostFrom:99999, spool:0, whistleGain:0, vtecRpm:5800,
+  specs:[["加速",82],["極速",90],["VTEC",94]], specNote:"沒有增壓遲滯，油門反應最直接",
+  acoustics:"聲學：V6 每轉點火 3 次，8,000 轉基頻 400Hz；4,600–4,900 轉 VVIS 進氣切換、5,800 轉 VTEC 高角度凸輪，兩段聲浪驟變",
+  audio:{pulses:3,wave:[1,.34,.17,.08,.03,0,0,0],waveB:[1,.62,.52,.43,.31,.22,.15,.09],core2Mode:"vtec",core2Gain:1,core2Cents:0,
+         subOrder:1.5,subGain:.22,lpBase:620,lpMul:.26,formant:820,formantMul:.10,formantGain:4,shelf:2,drive:9,
+         pulseDepth:.14,pulseWave:"sine",intakeFreq:720,intakeMul:.12,intakeGain:.022,intakeQ:1.6,
+         exhFreq:700,exhMul:.09,exhGain:.085,vol:1.0,
+         whistle:{type:"none",base:0,span:0,gain:0}},
+  blow:{ptHi:6000,ptLo:2400,ptDur:.5,ptBody:800,ptBodyGain:.1,stuPitch:1,stuAdd:0,stuGap:1,stuFormants:[560,1500,3800]}},
+ {id:"rb21", name:"F1 RB21 紅牛", sub:"2025 世代 · F1 賽車", engine:"3.0L V10 自然進氣 · 19,000 轉",
+  sound:"聲浪：19,000 轉 V10 尖銳嘶吼；偏時點火（ALS）預設開，收油／降檔／換檔砰！砰！砰！噴火，跟其他四台完全不同！",
+  meta:"約 950 PS V10 · 8 檔 · 紅線 <b>19,000</b> rpm",
+  color:{body:"#2e44a8",dark:"#1b2a6e",light:"#5b74e0",deep:"#101a45",accent:"#e1062c",wheel:"#ffd500",glow:"rgba(255,213,0,.30)"},
+  wing:"f1", tail:"f1", profile:"f1", f1:true, gears:8,
+  idle:4500, redline:19000, maxRpm:19600, perfectLo:17400, perfectHi:18600,
+  accel:1.5, topScale:1.02, gearDrop:.84, rpmRate:2.7,
+  na:false, boostMax:2.6, boostFrom:8200, spool:4.6, whistleGain:.02,
+  specs:[["加速",100],["極速",99],["聲浪",100]], specNote:"偏時點火開關＋試爆在右側面板，拉高轉放油門就砰砰砰",
+  acoustics:"聲學：V10 每轉點火 5 次，19,000 轉基頻 1,583Hz；5／10／15 階諧波拉滿的尖嘯，收油偏時點火砰！砰！砰！",
+  audio:{pulses:5,wave:[1,.78,.56,.36,.21,.12,.06,0],core2Mode:"octave",core2Gain:.5,core2Cents:0,
+         subOrder:2.5,subGain:.12,lpBase:2800,lpMul:.34,formant:3300,formantMul:.10,formantGain:6,shelf:10,drive:4,
+         pulseDepth:.16,pulseWave:"sine",intakeFreq:2500,intakeMul:.13,intakeGain:.05,intakeQ:2.2,
+         exhFreq:2600,exhMul:.14,exhGain:.07,vol:.9,roughIdle:1,
+         whistle:{type:"none",base:0,span:0,gain:0}},
+  blow:{ptHi:13000,ptLo:5000,ptDur:.3,ptBody:2000,ptBodyGain:.08,stuPitch:1.85,stuAdd:-2,stuGap:.76,stuFormants:[1100,3600,7800]}}
+];
+function carById(id){ for(var i=0;i<CARS.length;i++) if(CARS[i].id===id) return CARS[i]; return CARS[0]; }
+function CAR(){ return carById(S.carId); }
+
+/* ============ AUDIO ============ */
+var AC=null, master=null, eng=null, muted=false;
+function driveCurve(amount){
+  var n=256,curve=new Float32Array(n),k=amount;
+  for(var i=0;i<n;i++){ var x=i/(n-1)*2-1; curve[i]=(1+k)*x/(1+k*Math.abs(x)); }
+  return curve;
+}
+function makeWave(amps){
+  var n=amps.length+1, real=new Float32Array(n), imag=new Float32Array(n);
+  for(var i=0;i<amps.length;i++) imag[i+1]=amps[i];
+  return AC.createPeriodicWave(real,imag,{disableNormalization:false});
+}
+function initAudio(){
+  if(AC){ if(AC.state==="suspended"){ var rp=AC.resume(); if(rp&&rp.catch) rp.catch(function(){}); } return; }
+  var Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx) return;
+  AC=new Ctx();
+  master=AC.createGain(); master.gain.value=muted?0:0.9;
+  var comp=AC.createDynamicsCompressor();
+  comp.threshold.value=-14; comp.ratio.value=6; comp.attack.value=.004; comp.release.value=.16;
+  master.connect(comp); comp.connect(AC.destination);
+  /* Engine voice, rebuilt per engine architecture (not one synth retuned):
+     - core: oscillator with a PeriodicWave whose harmonic recipe is each
+       engine's own (RB26 bright/metallic, 2JZ dark/thick, 13B buzz-rich,
+       NSX mellow -> VTEC wave crossfade, V10 5/10/15-order scream),
+       pitched at the true firing frequency rpm/60 x pulses-per-rev.
+     - core2: second layer whose role differs per car (twin detune chorus /
+       half-order bank pulse / VTEC wave / octave order).
+     - sub: bank-order sine (1.5 for sixes, 1 rotary, 2.5 V10).
+     - pulse AM at firing frequency: exhaust-pulse grain depth differs
+       (Supra deep chuff, GT-R smooth, rotary sharp chop).
+     - intake noise + exhaust noise through per-car formant bandpasses.
+     - turbo whistle: parallel twin (detuned pair) vs sequential (step). */
+  var g=AC.createGain(); g.gain.value=0;
+  var pulseGain=AC.createGain(); pulseGain.gain.value=1;
+  var pulseLfo=AC.createOscillator(); pulseLfo.type="sine"; pulseLfo.frequency.value=60;
+  var pulseDepth=AC.createGain(); pulseDepth.gain.value=0;
+  pulseLfo.connect(pulseDepth); pulseDepth.connect(pulseGain.gain); pulseLfo.start();
+  var brapGain=AC.createGain(); brapGain.gain.value=1;
+  var lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=900; lp.Q.value=1.4;
+  var formant=AC.createBiquadFilter(); formant.type="peaking"; formant.frequency.value=900; formant.Q.value=1.1; formant.gain.value=4;
+  var shelf=AC.createBiquadFilter(); shelf.type="highshelf"; shelf.frequency.value=3800; shelf.gain.value=0;
+  var shaper=AC.createWaveShaper(); shaper.curve=driveCurve(12);
+  var core=AC.createOscillator(); var coreG=AC.createGain(); coreG.gain.value=.62;
+  var core2=AC.createOscillator(); var core2G=AC.createGain(); core2G.gain.value=0;
+  var sub=AC.createOscillator(); sub.type="sine"; var subG=AC.createGain(); subG.gain.value=.1;
+  core.connect(coreG); core2.connect(core2G); sub.connect(subG);
+  coreG.connect(lp); core2G.connect(lp); subG.connect(lp);
+  lp.connect(formant); formant.connect(shelf); shelf.connect(shaper);
+  shaper.connect(pulseGain); pulseGain.connect(brapGain); brapGain.connect(g); g.connect(master);
+  core.start(); core2.start(); sub.start();
+  // exhaust noise through its own formant
+  var nb=noiseBuffer();
+  var ns=AC.createBufferSource(); ns.buffer=nb; ns.loop=true;
+  var exhBp=AC.createBiquadFilter(); exhBp.type="bandpass"; exhBp.frequency.value=800; exhBp.Q.value=.9;
+  var exhG=AC.createGain(); exhG.gain.value=.08;
+  ns.connect(exhBp); exhBp.connect(exhG); exhG.connect(pulseGain); ns.start();
+  // intake noise (ITB rasp / low whoosh / VTEC roar / V10 shriek)
+  var ins=AC.createBufferSource(); ins.buffer=nb; ins.loop=true; ins.playbackRate.value=.83;
+  var inBp=AC.createBiquadFilter(); inBp.type="bandpass"; inBp.frequency.value=1200; inBp.Q.value=1.2;
+  var inG=AC.createGain(); inG.gain.value=0;
+  ins.connect(inBp); inBp.connect(inG); inG.connect(g); ins.start();
+  // turbo whistle pair (second oscillator only used by parallel twins)
+  var wo=AC.createOscillator(); wo.type="sine";
+  var wg=AC.createGain(); wg.gain.value=0;
+  wo.connect(wg); wg.connect(master); wo.start();
+  var wo2=AC.createOscillator(); wo2.type="sine";
+  var wg2=AC.createGain(); wg2.gain.value=0;
+  wo2.connect(wg2); wg2.connect(master); wo2.start();
+  var waves={}, wavesB={};
+  CARS.forEach(function(c){
+    waves[c.id]=makeWave(c.audio.wave);
+    if(c.audio.waveB) wavesB[c.id]=makeWave(c.audio.waveB);
+  });
+  eng={g:g,lp:lp,formant:formant,shelf:shelf,shaper:shaper,brapGain:brapGain,
+       pulseGain:pulseGain,pulseLfo:pulseLfo,pulseDepth:pulseDepth,
+       core:core,coreG:coreG,core2:core2,core2G:core2G,sub:sub,subG:subG,
+       exhBp:exhBp,exhG:exhG,inBp:inBp,inG:inG,wo:wo,wg:wg,wo2:wo2,wg2:wg2,
+       waves:waves,wavesB:wavesB,carId:null,driveAmt:-1};
+}
+var _noise=null;
+function noiseBuffer(){
+  if(_noise) return _noise;
+  var len=AC.sampleRate*1.2, buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
+  for(var i=0;i<len;i++) d[i]=Math.random()*2-1;
+  _noise=buf; return buf;
+}
+function updateEngineAudio(rpm,boost,throttle){
+  if(!eng) return;
+  var car=CAR(), A=car.audio, t=AC.currentTime;
+  if(eng.carId!==car.id){
+    eng.carId=car.id;
+    eng.core.setPeriodicWave(eng.waves[car.id]);
+    eng.core2.setPeriodicWave(A.core2Mode==="vtec"&&eng.wavesB[car.id]?eng.wavesB[car.id]:eng.waves[car.id]);
+    eng.pulseLfo.type=A.pulseWave;
+    S.vtecMix=0; S.vvisMix=0;
+  }
+  if(eng.driveAmt!==A.drive){ eng.driveAmt=A.drive; eng.shaper.curve=driveCurve(A.drive); }
+  var fr=rpm/60;                       // crank revolutions per second
+  var fFire=fr*A.pulses;               // true firing frequency (Hz)
+  var rn=clamp(rpm/car.redline,0,1.05);
+  // NSX two-stage intake: VVIS butterflies 4,600-4,900, VTEC cams at 5,800
+  var vvisT=(car.na&&throttle&&rpm>=4750)?1:0;
+  var vtecT=(car.na&&throttle&&rpm>=car.vtecRpm)?1:0;
+  S.vvisMix=lerp(S.vvisMix||0,vvisT,.10);
+  S.vtecMix=lerp(S.vtecMix||0,vtecT,.14);
+  var vv=S.vvisMix, vm=S.vtecMix;
+  eng.core.frequency.setTargetAtTime(fFire,t,.025);
+  eng.core.detune.setTargetAtTime(0,t,.05);
+  if(A.core2Mode==="half"){            // 2JZ: bank pulse at half firing rate
+    eng.core2.frequency.setTargetAtTime(fFire*.5,t,.025);
+    eng.core2G.gain.setTargetAtTime(A.core2Gain,t,.06);
+  }else if(A.core2Mode==="octave"){    // V10: 10th order on top of the 5th
+    eng.core2.frequency.setTargetAtTime(fFire*2,t,.025);
+    eng.core2G.gain.setTargetAtTime(A.core2Gain*(0.55+0.65*rn),t,.06);
+  }else if(A.core2Mode==="vtec"){      // NSX: crossfade to high-cam wave
+    eng.core2.frequency.setTargetAtTime(fFire,t,.025);
+    eng.core2G.gain.setTargetAtTime(vm*.95,t,.05);
+    eng.coreG.gain.setTargetAtTime(.62*(1-vm*.55),t,.05);
+  }else{                               // detuned twin chorus (GT-R / RX-7)
+    eng.core2.frequency.setTargetAtTime(fFire,t,.025);
+    eng.core2.detune.setTargetAtTime(A.core2Cents,t,.05);
+    eng.core2G.gain.setTargetAtTime(A.core2Gain,t,.06);
+  }
+  if(A.core2Mode!=="vtec") eng.coreG.gain.setTargetAtTime(.62,t,.06);
+  eng.sub.frequency.setTargetAtTime(fr*A.subOrder,t,.03);
+  eng.subG.gain.setTargetAtTime(A.subGain*(throttle?1:.75),t,.07);
+  eng.lp.frequency.setTargetAtTime(A.lpBase+rpm*A.lpMul+(throttle?420:0)+vm*3000+vv*700,t,.05);
+  eng.formant.frequency.setTargetAtTime(A.formant+rpm*A.formantMul+vm*1150,t,.06);
+  eng.formant.gain.setTargetAtTime(A.formantGain+vm*4,t,.07);
+  eng.shelf.gain.setTargetAtTime(A.shelf+vm*7,t,.07);
+  // exhaust pulse grain: AM locked to firing frequency
+  eng.pulseLfo.frequency.setTargetAtTime(fFire,t,.03);
+  eng.pulseDepth.gain.setTargetAtTime(A.pulseDepth*(throttle?1:.7)*(1-rn*.35),t,.07);
+  eng.pulseGain.gain.setTargetAtTime(1-A.pulseDepth*.45,t,.07);
+  // exhaust + intake noise formants
+  eng.exhBp.frequency.setTargetAtTime(A.exhFreq+rpm*A.exhMul+vm*900,t,.05);
+  eng.exhG.gain.setTargetAtTime(A.exhGain*(throttle?1.3:.8)+vm*.05,t,.07);
+  eng.inBp.frequency.setTargetAtTime(A.intakeFreq+rpm*A.intakeMul+vm*1050+vv*350,t,.05);
+  eng.inBp.Q.setTargetAtTime(A.intakeQ+vm*1.2,t,.07);
+  var intakeBase=A.intakeGain*(0.25+0.75*rn)*(throttle?1:.18);
+  eng.inG.gain.setTargetAtTime(intakeBase*(1+vv*.9+vm*2.6),t,.06);
+  // rotary brap: irregular strong/weak/miss pattern at idle, gone by 4,600
+  if(A.brap){
+    var chop=clamp(1-rpm/4600,0,1)*(throttle?.3:1);
+    var pat=[1,.38,.92,.16,.85,.45,.98,.3];
+    var step=pat[Math.floor(t*11)%pat.length];
+    eng.brapGain.gain.setTargetAtTime(1-chop*(1-step)*.78,t,.012);
+  }else if(A.roughIdle){
+    // V10 race idle: unstable, hunting around 4,500rpm
+    var hunt=clamp(1-(rpm-4500)/7000,0,1);
+    eng.brapGain.gain.setTargetAtTime(1-hunt*.22*(0.5+0.5*Math.sin(t*37)+0.3*Math.sin(t*61)),t,.02);
+  }else{
+    eng.brapGain.gain.setTargetAtTime(1,t,.06);
+  }
+  var vol=(0.055+rn*0.085+(throttle?0.05:0)+vm*0.035)*A.vol;
+  if(S.duckUntil&&AC.currentTime<S.duckUntil) vol*=.2; // let ALS bangs cut through
+  eng.g.gain.setTargetAtTime(vol,t,.055);
+  // turbo whistle by architecture
+  var W=A.whistle, bn=car.boostMax?clamp(boost/car.boostMax,0,1):0;
+  if(W.type==="parallel"){
+    // RB26: two ceramic turbos in parallel -> detuned whistle pair
+    var wf=W.base+bn*W.span+rpm*.14;
+    eng.wo.frequency.setTargetAtTime(wf,t,.05);
+    eng.wo2.frequency.setTargetAtTime(wf*1.018,t,.05);
+    var wgain=boost>0.06?W.gain*bn*(throttle?1:.35):0;
+    eng.wg.gain.setTargetAtTime(wgain,t,.07);
+    eng.wg2.gain.setTargetAtTime(wgain*W.twin,t,.07);
+  }else if(W.type==="sequential"){
+    // 2JZ / 13B: second turbo joins at stepRpm -> whistle steps up
+    var step=clamp((rpm-W.stepRpm)/500,0,1);
+    var wf2=W.base+bn*W.span+rpm*.10+step*W.stepHz;
+    eng.wo.frequency.setTargetAtTime(wf2,t,.06);
+    eng.wg.gain.setTargetAtTime(boost>0.06?W.gain*bn*(0.65+step*(W.stepGain-0.65))*(throttle?1:.35):0,t,.07);
+    eng.wg2.gain.setTargetAtTime(0,t,.07);
+  }else{
+    eng.wg.gain.setTargetAtTime(0,t,.07);
+    eng.wg2.gain.setTargetAtTime(0,t,.07);
+  }
+}
+function playRegen(strength){
+  // MGU-K harvesting on lift-off: electric whine sweeping down + soft air rush
+  if(!AC) return; strength=clamp(strength||1,.3,1.3);
+  var t=AC.currentTime;
+  var o=AC.createOscillator(); o.type="triangle";
+  o.frequency.setValueAtTime(2600,t);
+  o.frequency.exponentialRampToValueAtTime(720,t+.55);
+  var o2=AC.createOscillator(); o2.type="sine";
+  o2.frequency.setValueAtTime(5200,t);
+  o2.frequency.exponentialRampToValueAtTime(1450,t+.55);
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(.075*strength,t+.04);
+  g.gain.exponentialRampToValueAtTime(.001,t+.62);
+  var g2=AC.createGain(); g2.gain.value=.35;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+  o.start(t); o.stop(t+.68); o2.start(t); o2.stop(t+.68);
+  var src=AC.createBufferSource(); src.buffer=noiseBuffer(); src.loop=true;
+  var bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.Q.value=1.4;
+  bp.frequency.setValueAtTime(3400,t);
+  bp.frequency.exponentialRampToValueAtTime(900,t+.5);
+  var ng=AC.createGain();
+  ng.gain.setValueAtTime(.05*strength,t);
+  ng.gain.exponentialRampToValueAtTime(.001,t+.55);
+  src.connect(bp); bp.connect(ng); ng.connect(master);
+  src.start(t,Math.random()*.7); src.stop(t+.6);
+}
+/* RB21 anti-lag / overrun crackle (偏時點火): a volley of exhaust bangs
+   on lift-off, downshift and ignition-cut upshift.
+   Phone-speaker friendly on purpose: the old version was mostly a
+   lowpassed thud + sub-200Hz sine, which a phone speaker barely
+   reproduces and the 19,000rpm V10 scream masked completely. Each bang
+   now layers (1) a mid-band noise crack 700-3,200Hz (where phone
+   speakers are loudest), (2) a bright top snap, (3) a low thump for
+   headphones, and the engine voice ducks briefly so the volley cuts
+   through. Higher revs = more pops, denser, louder. */
+function playBangBangs(strength,rpmNorm,count){
+  if(!AC) return 0;
+  if(AC.state==="suspended") AC.resume();
+  strength=clamp(strength||1,.45,1.35);
+  var rn=(typeof rpmNorm==="number"&&isFinite(rpmNorm))?clamp(rpmNorm,0,1):.7;
+  var pops=count||Math.round(6+strength*3+rn*3);       // 8-12 bangs
+  var gap=lerp(.105,.048,rn);                          // denser at high rpm
+  var t0=AC.currentTime+.01, t=t0;
+  // duck the engine scream so the bangs are not masked
+  if(eng){
+    var eg=eng.g.gain, now=AC.currentTime;
+    eg.cancelScheduledValues(now);
+    eg.setValueAtTime(Math.max(.004,eg.value*.22),now);
+    eg.setTargetAtTime(.012,now,.02);
+  }
+  for(var i=0;i<pops;i++){
+    var decay=1-i/(pops*1.9);
+    var jit=.9+Math.random()*.2;
+    // (1) mid-band crack — the part a phone speaker actually plays
+    var src=AC.createBufferSource(); src.buffer=noiseBuffer(); src.loop=true;
+    var bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.Q.value=.75;
+    bp.frequency.setValueAtTime(lerp(1500,2600,rn)*jit,t);
+    bp.frequency.exponentialRampToValueAtTime(lerp(650,950,rn)*jit,t+.09);
+    var pk=AC.createBiquadFilter(); pk.type="peaking"; pk.Q.value=1.1; pk.gain.value=7;
+    pk.frequency.value=lerp(1100,1700,rn)*jit;
+    var g=AC.createGain();
+    g.gain.setValueAtTime(1.05*strength*decay,t);
+    g.gain.exponentialRampToValueAtTime(.32*strength*decay,t+.028);
+    g.gain.exponentialRampToValueAtTime(.001,t+.16);
+    src.connect(bp); bp.connect(pk); pk.connect(g); g.connect(master);
+    src.start(t,Math.random()*.8); src.stop(t+.19);
+    // (2) bright snap on top
+    var cs=AC.createBufferSource(); cs.buffer=noiseBuffer(); cs.loop=true;
+    var chp=AC.createBiquadFilter(); chp.type="highpass"; chp.frequency.value=2600;
+    var cg=AC.createGain();
+    cg.gain.setValueAtTime(.42*strength*decay,t);
+    cg.gain.exponentialRampToValueAtTime(.001,t+.055);
+    cs.connect(chp); chp.connect(cg); cg.connect(master);
+    cs.start(t,Math.random()*.8); cs.stop(t+.07);
+    // (3) low thump body (headphones / bigger speakers)
+    var o=AC.createOscillator(); o.type="sine";
+    o.frequency.setValueAtTime(lerp(210,290,rn),t);
+    o.frequency.exponentialRampToValueAtTime(58,t+.12);
+    var og=AC.createGain();
+    og.gain.setValueAtTime(.55*strength*decay,t);
+    og.gain.exponentialRampToValueAtTime(.001,t+.15);
+    o.connect(og); og.connect(master); o.start(t); o.stop(t+.17);
+    // (4) short square blip at exhaust-pulse pitch for extra bite
+    var bo=AC.createOscillator(); bo.type="square";
+    bo.frequency.setValueAtTime(lerp(420,640,rn)*jit,t);
+    bo.frequency.exponentialRampToValueAtTime(lerp(180,260,rn),t+.05);
+    var bg=AC.createGain();
+    bg.gain.setValueAtTime(.16*strength*decay,t);
+    bg.gain.exponentialRampToValueAtTime(.001,t+.06);
+    bo.connect(bg); bg.connect(master); bo.start(t); bo.stop(t+.07);
+    (function(delay){ setTimeout(function(){
+      S.flame=1.5; S.bangFlash=1;
+      for(var k=0;k<5;k++) exhaustP.push({x:128,y:232+(Math.random()-.5)*12,
+        vx:150+Math.random()*160,vy:(Math.random()-.5)*70,life:.42,
+        s:4+Math.random()*6,c:k%2?"#ffd500":"#ff7a1a"});
+    },delay); })((t-t0)*1000);
+    t+=gap*(0.82+Math.random()*.4);
+    gap*=0.96;
+  }
+  S.backfires=(S.backfires||0)+pops;
+  S.duckUntil=t+.14;
+  S.shake=Math.max(S.shake,2.4*strength);
+  S.flame=1.5; S.bangFlash=1;
+  return pops;
+}
+/* Single entry point for every ALS trigger (lift-off, up/down shift,
+   preview, test button, rev limiter) so no path can be silently gated
+   by phase/mode/boost. Shows the 砰！ popup in every mode. */
+function triggerAls(strength,rpmNorm,count,quiet){
+  initAudio();
+  if(!S.alsOn){
+    if(!quiet) popup("偏時點火已關 — 右側面板開啟","bad");
+    return 0;
+  }
+  var pops=playBangBangs(strength,rpmNorm,count);
+  if(pops&&!quiet) popup("砰！砰！砰！💥","bang");
+  updateGoals(true);
+  return pops;
+}
+function playBackfire(strength){
+  if(!AC) return; strength=clamp(strength||1,.3,1.3);
+  var rotary=CAR().id==="rx7";
+  var pops=rotary?2+Math.floor(Math.random()*4):1+Math.floor(Math.random()*2), t0=AC.currentTime;
+  for(var i=0;i<pops;i++){
+    var t=t0+i*(0.07+Math.random()*.09);
+    var src=AC.createBufferSource(); src.buffer=noiseBuffer();
+    var lp=AC.createBiquadFilter();
+    if(rotary){ lp.type="bandpass"; lp.Q.value=.8; lp.frequency.value=1500-i*220; }
+    else { lp.type="lowpass"; lp.frequency.value=750-i*150; }
+    var g=AC.createGain();
+    g.gain.setValueAtTime(.55*strength*(1-i*.22),t);
+    g.gain.exponentialRampToValueAtTime(.001,t+.13);
+    src.connect(lp); lp.connect(g); g.connect(master);
+    src.start(t,Math.random()*.8); src.stop(t+.16);
+    var o=AC.createOscillator(); o.type="sine";
+    o.frequency.setValueAtTime(170,t);
+    o.frequency.exponentialRampToValueAtTime(55,t+.12);
+    var og=AC.createGain();
+    og.gain.setValueAtTime(.3*strength,t);
+    og.gain.exponentialRampToValueAtTime(.001,t+.13);
+    o.connect(og); og.connect(master); o.start(t); o.stop(t+.15);
+  }
+  S.flame=Math.max(S.flame,.9); S.backfires=(S.backfires||0)+1;
+}
+function playVtec(){
+  if(!AC) return;
+  var t=AC.currentTime;
+  var src=AC.createBufferSource(); src.buffer=noiseBuffer(); src.loop=true;
+  var bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.Q.value=2.2;
+  bp.frequency.setValueAtTime(900,t);
+  bp.frequency.exponentialRampToValueAtTime(2600,t+.32);
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(.16,t+.05);
+  g.gain.exponentialRampToValueAtTime(.001,t+.42);
+  src.connect(bp); bp.connect(g); g.connect(master);
+  src.start(t,Math.random()*.7); src.stop(t+.48);
+}
+function playPtsss(strength,car){
+  if(!AC) return; strength=clamp(strength||1,.3,1.4);
+  car=car||CAR(); var B=car.blow;
+  var t=AC.currentTime;
+  var src=AC.createBufferSource(); src.buffer=noiseBuffer();
+  var hp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=2400;
+  var bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.Q.value=.8;
+  bp.frequency.setValueAtTime(B.ptHi,t);
+  bp.frequency.exponentialRampToValueAtTime(B.ptLo,t+B.ptDur);
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(.5*strength,t+.018);
+  g.gain.exponentialRampToValueAtTime(.001,t+B.ptDur+.12);
+  src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(master);
+  src.start(t); src.stop(t+B.ptDur+.2);
+  // low body of the vented air: deep whoosh (2JZ) vs thin hiss (RB26)
+  var bs=AC.createBufferSource(); bs.buffer=noiseBuffer(); bs.loop=true;
+  var bb=AC.createBiquadFilter(); bb.type="bandpass"; bb.Q.value=.8;
+  bb.frequency.setValueAtTime(B.ptBody,t);
+  bb.frequency.exponentialRampToValueAtTime(B.ptBody*.55,t+B.ptDur);
+  var bg=AC.createGain();
+  bg.gain.setValueAtTime(0,t);
+  bg.gain.linearRampToValueAtTime(B.ptBodyGain*strength,t+.03);
+  bg.gain.exponentialRampToValueAtTime(.001,t+B.ptDur+.1);
+  bs.connect(bb); bb.connect(bg); bg.connect(master);
+  bs.start(t,Math.random()*.7); bs.stop(t+B.ptDur+.15);
+  // faint whistle chirp riding on top
+  var o=AC.createOscillator(); o.type="sine";
+  o.frequency.setValueAtTime(B.ptHi*.72,t);
+  o.frequency.exponentialRampToValueAtTime(B.ptLo*.8,t+B.ptDur*.8);
+  var og=AC.createGain();
+  og.gain.setValueAtTime(.05*strength,t);
+  og.gain.exponentialRampToValueAtTime(.001,t+.55);
+  o.connect(og); og.connect(master); o.start(t); o.stop(t+.6);
+}
+/* Compressor surge ("turbo flutter"): with no blow-off valve the trapped
+   air repeatedly stalls and reverses back through the compressor wheel.
+   Each "tu" is a short back-flow noise burst shaped by intake-tract
+   formants; as the turbo spools down the pulses get sparser, lower and
+   quieter. strength tracks boost pressure, rpmNorm the engine speed at
+   lift-off, so a hard pull flutters long and dense while a light lift
+   only chuffs a few times. Returns the total duration in seconds. */
+function playStututu(strength,rpmNorm,car){
+  if(!AC) return 0;
+  car=car||CAR(); var B=car.blow;
+  strength=clamp(strength||1,.25,1.4);
+  var energy=clamp((strength-.25)/1.05,0,1);
+  var spin=(typeof rpmNorm==="number"&&isFinite(rpmNorm))?clamp(rpmNorm,0,1):.55+.4*energy;
+  var drive=clamp(.35*energy+.65*spin,0,1);
+  var t0=AC.currentTime+.012;
+  var pulses=Math.round(4+drive*8+energy*2)+B.stuAdd;
+  var gap=lerp(.078,.044,drive)*B.stuGap, gapGrowth=lerp(1.06,1.095,drive);
+  var times=[],amps=[],t=t0,i,p;
+  for(i=0;i<pulses;i++){
+    p=pulses>1?i/(pulses-1):0;
+    times.push(t);
+    amps.push((i===0?.84:1)*(1-.7*p*p)*(.93+Math.random()*.14));
+    t+=gap*(.94+Math.random()*.12);
+    gap*=gapGrowth;
+  }
+  var total=(times[pulses-1]-t0)+.16;
+  // shared bus, plus a short generated impulse response for the hollow
+  // ring of the intake pipe after each pulse
+  var bus=AC.createGain(); bus.gain.value=.9; bus.connect(master);
+  try{
+    var irLen=Math.floor(AC.sampleRate*.22);
+    var ir=AC.createBuffer(1,irLen,AC.sampleRate), d=ir.getChannelData(0);
+    for(i=0;i<irLen;i++){
+      var it=i/AC.sampleRate, ie=Math.exp(-it*26);
+      d[i]=ie*(.42*Math.sin(6.2832*B.stuFormants[0]*it)+.3*Math.sin(6.2832*B.stuFormants[1]*it+1.3)
+        +.18*Math.sin(6.2832*B.stuFormants[2]*.55*it+2.1)
+        +.35*(Math.random()*2-1)*Math.exp(-it*55))*.55;
+    }
+    var conv=AC.createConvolver(); conv.buffer=ir;
+    var wet=AC.createGain(); wet.gain.value=.2;
+    bus.connect(conv); conv.connect(wet); wet.connect(master);
+  }catch(e){}
+  var peak=lerp(.2,.52,clamp(strength/1.3,0,1))*lerp(.85,1,drive);
+  var f1Start=B.stuFormants[0]*(0.82+0.3*drive);   // pipe-body formant (per car)
+  var f2Start=B.stuFormants[1]*(0.78+0.42*drive);  // chirp formant, falls with spool-down
+  var f3Start=B.stuFormants[2]*(0.8+0.35*drive);   // air hiss
+  for(i=0;i<pulses;i++){
+    p=pulses>1?i/(pulses-1):0;
+    var pt=times[i];
+    var dur=clamp((i+1<pulses?times[i+1]-pt:.11)*1.05,.05,.105)*(i===0?1.2:1);
+    var jit=.97+Math.random()*.06;
+    var f1=lerp(f1Start,f1Start*.68,p)*jit;
+    var f2=lerp(f2Start,f2Start*.52,Math.pow(p,.85))*jit;
+    var f3=lerp(f3Start,f3Start*.5,p);
+    var src=AC.createBufferSource(); src.buffer=noiseBuffer(); src.loop=true;
+    var hp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=170;
+    var pk1=AC.createBiquadFilter(); pk1.type="peaking"; pk1.Q.value=1.7; pk1.gain.value=8;
+    pk1.frequency.setValueAtTime(f1,pt);
+    pk1.frequency.exponentialRampToValueAtTime(f1*.8,pt+dur);
+    var pk2=AC.createBiquadFilter(); pk2.type="peaking"; pk2.Q.value=5.5; pk2.gain.value=12;
+    pk2.frequency.setValueAtTime(f2,pt);
+    pk2.frequency.exponentialRampToValueAtTime(f2*.68,pt+dur);
+    var pk3=AC.createBiquadFilter(); pk3.type="peaking"; pk3.Q.value=.9; pk3.gain.value=4;
+    pk3.frequency.setValueAtTime(f3,pt);
+    pk3.frequency.exponentialRampToValueAtTime(f3*.72,pt+dur);
+    var amp=peak*amps[i], g=AC.createGain();
+    g.gain.setValueAtTime(0,pt);
+    g.gain.linearRampToValueAtTime(amp,pt+.004+.004*p);
+    g.gain.exponentialRampToValueAtTime(amp*.32,pt+dur*.45);
+    g.gain.exponentialRampToValueAtTime(.0012,pt+dur);
+    src.connect(hp); hp.connect(pk1); pk1.connect(pk2); pk2.connect(pk3); pk3.connect(g);
+    if(AC.createStereoPanner){
+      var pan=AC.createStereoPanner(); pan.pan.value=(Math.random()-.5)*.24;
+      g.connect(pan); pan.connect(bus);
+    }else g.connect(bus);
+    src.start(pt,Math.random()*.9); src.stop(pt+dur+.03);
+    // faint inharmonic ring of the metal impeller, gone by the tail
+    if(p<.8){
+      var ratios=[1.51,2.76];
+      for(var r=0;r<ratios.length;r++){
+        var o=AC.createOscillator(); o.type="sine";
+        o.frequency.setValueAtTime(f2*ratios[r],pt);
+        o.frequency.exponentialRampToValueAtTime(f2*ratios[r]*.7,pt+dur*.7);
+        var og=AC.createGain();
+        og.gain.setValueAtTime(.015*strength*amps[i]*(r?0.55:1),pt);
+        og.gain.exponentialRampToValueAtTime(.0008,pt+dur*.75);
+        o.connect(og); og.connect(bus); o.start(pt); o.stop(pt+dur*.8);
+      }
+    }
+  }
+  // rushing air between pulses and the spool-down whistle underneath,
+  // both breathing with the pulse times so the gaps never go silent
+  var wash=AC.createBufferSource(); wash.buffer=noiseBuffer(); wash.loop=true;
+  var washBp=AC.createBiquadFilter(); washBp.type="bandpass"; washBp.Q.value=.65;
+  washBp.frequency.setValueAtTime(f3Start*.95,t0);
+  washBp.frequency.exponentialRampToValueAtTime(f3Start*.42,t0+total);
+  var washG=AC.createGain(); washG.gain.setValueAtTime(0,t0);
+  var wh=AC.createOscillator(); wh.type="sine";
+  wh.frequency.setValueAtTime(lerp(2300,4300,drive)*B.stuPitch,t0);
+  wh.frequency.exponentialRampToValueAtTime(lerp(2300,4300,drive)*B.stuPitch*.4,t0+total);
+  var whG=AC.createGain(); whG.gain.setValueAtTime(0,t0);
+  for(i=0;i<pulses;i++){
+    p=pulses>1?i/(pulses-1):0;
+    washG.gain.linearRampToValueAtTime(.05*strength*amps[i],times[i]+.006);
+    whG.gain.linearRampToValueAtTime(.014*strength*amps[i]*(1-p*.5),times[i]+.006);
+    if(i+1<pulses){
+      var mid=(times[i]+times[i+1])/2;
+      washG.gain.linearRampToValueAtTime(.018*strength*amps[i],mid);
+      whG.gain.linearRampToValueAtTime(.006*strength*amps[i],mid);
+    }
+  }
+  washG.gain.exponentialRampToValueAtTime(.0008,t0+total);
+  whG.gain.exponentialRampToValueAtTime(.0005,t0+total);
+  wash.connect(washBp); washBp.connect(washG); washG.connect(bus);
+  wash.start(t0,Math.random()*.9); wash.stop(t0+total+.05);
+  wh.connect(whG); whG.connect(bus); wh.start(t0); wh.stop(t0+total+.05);
+  return total;
+}
+function beep(freq,dur,vol,type){
+  if(!AC) return;
+  var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||"square"; o.frequency.value=freq;
+  g.gain.setValueAtTime(vol||.12,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+(dur||.15));
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+(dur||.15)+.02);
+}
+function shiftClunk(){ beep(140,.07,.14,"triangle"); }
+function perfectDing(){ beep(880,.14,.12,"square"); setTimeout(function(){beep(1318,.22,.12,"square")},70); }
+
+/* ============ GAME STATE ============ */
+var GEAR_TOP=[0,58,95,138,185,232,282,318,348];
+function gearTop(g){ return GEAR_TOP[g]*CAR().topScale; }
+function car0gears(){ return CAR().gears||6; }
+var S={
+  mode:"challenge", phase:"ready", // ready|count|run|done
+  rpm:950, boost:0, gear:1, speed:0, dist:0, topSpeed:0,
+  throttle:false, brake:false, hasBov:true,
+  score:0, combo:1, maxCombo:1, perfects:0, goods:0, blowoffs:0, stuCount:0, ptsssCount:0,
+  vtecCount:0, backfires:0, vtecMix:0, vtecCooldown:0, prevRpm:950,
+  carId:"gtr", previewT:0, previewLifted:false, previewVtec:false,
+  timeLeft:75, countT:0, wheelRot:0, scroll:0, shake:0,
+  bovAnim:0, surgeAnim:0, flame:0, limiterT:0, time:0, alsOn:true, bangFlash:0, alsCooldown:0
+};
+var GOALS=[];
+function refreshGoalDefs(){
+  if(CAR().f1){
+    GOALS=[
+      {id:"perfect",name:"🎯 完美換檔 ×5（17,400–18,600 轉）",target:5,bonus:1500,get:function(){return S.perfects},done:false},
+      {id:"bang",name:"💥 砰砰砰回火 ×20（收油/降檔）",target:20,bonus:1200,get:function(){return S.backfires},done:false},
+      {id:"speed",name:"🚀 極速突破 320 km/h",target:320,bonus:1500,get:function(){return Math.floor(S.topSpeed)},done:false},
+      {id:"combo",name:"⚡ 連擊達到 x5",target:5,bonus:1000,get:function(){return S.maxCombo},done:false},
+      {id:"dist",name:"🛣️ 行駛 3,500 m",target:3500,bonus:1000,get:function(){return Math.floor(S.dist)},done:false}
+    ];
+  }else if(CAR().na){
+    GOALS=[
+      {id:"perfect",name:"🎯 完美換檔 ×5",target:5,bonus:1500,get:function(){return S.perfects},done:false},
+      {id:"vtec",name:"🔥 VTEC 啟動 ×6（衝過 5,800 轉）",target:6,bonus:1200,get:function(){return S.vtecCount},done:false},
+      {id:"speed",name:"🚀 極速突破 220 km/h",target:220,bonus:1200,get:function(){return Math.floor(S.topSpeed)},done:false},
+      {id:"combo",name:"⚡ 連擊達到 x5",target:5,bonus:1000,get:function(){return S.maxCombo},done:false},
+      {id:"dist",name:"🛣️ 行駛 2,500 m",target:2500,bonus:1000,get:function(){return Math.floor(S.dist)},done:false}
+    ];
+  }else{
+    GOALS=[
+      {id:"perfect",name:"🎯 完美換檔 ×5",target:5,bonus:1500,get:function(){return S.perfects},done:false},
+      {id:"blow",name:"💨 觸發洩壓 ×8",target:8,bonus:1000,get:function(){return S.blowoffs},done:false},
+      {id:"speed",name:"🚀 極速突破 220 km/h",target:220,bonus:1200,get:function(){return Math.floor(S.topSpeed)},done:false},
+      {id:"stu",name:"🦅 STU-TU-TU ×3（切無洩壓閥）",target:3,bonus:1000,get:function(){return S.stuCount},done:false},
+      {id:"dist",name:"🛣️ 行駛 2,500 m",target:2500,bonus:1000,get:function(){return Math.floor(S.dist)},done:false}
+    ];
+  }
+}
+function buildGoals(){
+  var box=$("goals"); box.innerHTML="";
+  GOALS.forEach(function(g){
+    var d=document.createElement("div"); d.className="goal"; d.id="goal-"+g.id;
+    d.innerHTML='<div class="g-name">'+g.name+'</div><div class="g-prog">0/'+g.target+'</div>'+
+      '<div class="g-bar"><div class="g-fill"></div></div>'+
+      '<div class="g-bonus">完成獎勵 +'+g.bonus+' 分</div>';
+    box.appendChild(d);
+  });
+}
+function updateGoals(announce){
+  GOALS.forEach(function(g){
+    var v=Math.min(g.get(),g.target), el=$("goal-"+g.id);
+    if(!el) return;
+    el.querySelector(".g-prog").textContent=v+"/"+g.target;
+    el.querySelector(".g-fill").style.width=(v/g.target*100)+"%";
+    if(!g.done && g.get()>=g.target){
+      g.done=true; el.classList.add("done");
+      if(announce && S.phase==="run"){
+        S.score+=g.bonus;
+        popup("目標達成 +"+g.bonus,"good");
+        perfectDing();
+      }
+    }
+  });
+}
+function popup(text,cls){
+  var p=document.createElement("div");
+  p.className="popup"+(cls?" "+cls:""); p.textContent=text;
+  p.style.top=((cls==="bang"?46:30)+Math.random()*8)+"%";
+  $("popups").appendChild(p);
+  setTimeout(function(){p.remove()},1200);
+}
+
+/* ============ CORE ACTIONS ============ */
+function triggerBlowoff(source){
+  var car=CAR();
+  if(car.na||car.f1) return false; // NSX VTEC / RB21 V10: naturally aspirated, no blow-off
+  if(S.boost<0.32) return false;
+  var strength=clamp(S.boost/(car.boostMax*.82),.35,1.3);
+  if(S.hasBov){
+    playPtsss(strength); S.bovAnim=1; S.ptsssCount++;
+    if(S.phase==="run"||S.mode==="free") popup("PTSSS","sound");
+  }else{
+    playStututu(strength,clamp((S.rpm-3000)/(car.redline-3000),0,1)); S.surgeAnim=1; S.stuCount++;
+    S.shake=Math.max(S.shake,2.2);
+    if(S.phase==="run"||S.mode==="free") popup("STU-TU-TU","sound");
+  }
+  S.blowoffs++;
+  if(car.id==="rx7" && S.rpm>5600 && Math.random()<.75) setTimeout(function(){playBackfire(strength)},120);
+  if(S.phase==="run") S.score+=Math.round(80*strength)*S.combo;
+  S.boost*=0.18;
+  updateGoals(true);
+  return true;
+}
+function setThrottle(on){
+  if(on===S.throttle) return;
+  var was=S.throttle; S.throttle=on;
+  $("btnGas").classList.toggle("held",on);
+  if(was && !on){
+    var car=CAR();
+    if(car.na){
+      if(S.rpm>6600){ playBackfire(.4); if(S.phase==="run"||S.mode==="free") popup("收油回火","sound"); }
+    }else if(car.f1){
+      // anti-lag: any real rev then lift bangs — no 9,000rpm gate
+      if(S.rpm>5400){
+        var rn=clamp((S.rpm-5400)/(car.redline-5400),0,1);
+        triggerAls(clamp(.62+rn*.68,.62,1.3),rn);
+      }
+    }else if(S.rpm>3200){
+      var blew=triggerBlowoff("lift");
+      if(!blew && car.id==="rx7" && S.rpm>6200) playBackfire(.8);
+    }
+  }
+}
+function shiftUp(){
+  initAudio();
+  if(S.gear>=(car0gears())){ popup("已是最高檔","bad"); if(CAR().f1) triggerAls(1,clamp(S.rpm/CAR().redline,0,1),6); return; }
+  var car=CAR(), rpm=S.rpm, verdict=null, pts=0;
+  if(rpm>=car.perfectLo && rpm<=car.perfectHi){ verdict="perfect"; pts=500; }
+  else if(rpm>=car.perfectLo-800 && rpm<car.perfectLo){ verdict="good"; pts=220; }
+  else if(rpm>car.perfectHi && rpm<=car.redline-120){ verdict="good"; pts=220; }
+  else if(rpm>car.redline-120){ verdict="late"; pts=60; }
+  else { verdict="early"; pts=40; }
+  // momentary lift -> blow-off sound
+  if(S.boost>=0.32 && rpm>3200) triggerBlowoff("shift");
+  S.gear++;
+  S.rpm=Math.max(1600,rpm*car.gearDrop);
+  shiftClunk(); if(car.f1){ beep(1900,.045,.1,"square"); triggerAls(clamp(.72+rpm/car.redline*.55,.72,1.25),clamp(rpm/car.redline,0,1),5); }
+  S.flame=Math.max(S.flame,car.id==="rx7"?.85:car.f1?.35:.5);
+  if(car.id==="rx7" && rpm>6000) setTimeout(function(){playBackfire(.9)},60);
+  if(S.phase==="run"||S.mode==="free"){
+    if(verdict==="perfect"){
+      S.perfects++; S.combo=Math.min(8,S.combo+1); S.maxCombo=Math.max(S.maxCombo,S.combo);
+      popup((car.na?"VTEC 完美換檔！ +":"完美換檔！ +")+(pts*S.combo),"good"); perfectDing();
+    }else if(verdict==="good"){
+      S.goods++; S.combo=Math.min(8,S.combo+1); S.maxCombo=Math.max(S.maxCombo,S.combo);
+      popup("漂亮換檔 +"+(pts*S.combo),"good");
+    }else if(verdict==="early"){
+      S.combo=1; popup("太早換檔了…","bad");
+    }else{
+      S.combo=1; popup("撞到斷油了！","bad");
+    }
+    if(S.phase==="run") S.score+=pts*S.combo;
+  }
+  updateGoals(true);
+}
+function shiftDown(){
+  initAudio();
+  if(S.gear<=1){
+    if(CAR().f1) triggerAls(clamp(.7+S.rpm/CAR().redline*.55,.7,1.25),clamp((S.rpm-5400)/13600,0,1),7);
+    else popup("已是 1 檔","bad");
+    return;
+  }
+  S.gear--;
+  S.rpm=Math.min(CAR().redline-80,Math.max(S.rpm*(0.95/CAR().gearDrop),CAR().idle+2200));
+  shiftClunk(); S.flame=Math.max(S.flame,.35);
+  if(CAR().f1) triggerAls(clamp(.72+S.rpm/CAR().redline*.55,.72,1.3),clamp((S.rpm-5400)/13600,0,1));
+  if(!CAR().f1&&S.mode!=="learn"&&S.mode!=="compare") popup("降到 "+S.gear+" 檔","");
+}
+function resetRun(){
+  S.rpm=CAR().idle; S.boost=0; S.gear=1; S.speed=0; S.dist=0; S.topSpeed=0;
+  S.score=0; S.combo=1; S.maxCombo=1; S.perfects=0; S.goods=0;
+  S.blowoffs=0; S.stuCount=0; S.ptsssCount=0; S.vtecCount=0; S.backfires=0;
+  S.vtecMix=0; S.timeLeft=75;
+  refreshGoalDefs(); buildGoals(); updateGoals(false);
+}
+function startChallenge(){
+  initAudio(); resetRun(); setGarageCollapsed(true);
+  S.mode="challenge"; syncTabs();
+  $("startOverlay").hidden=true; $("resultOverlay").hidden=true;
+  S.phase="count"; S.countT=3.999;
+  $("countOverlay").hidden=false; $("countNum").textContent="3";
+}
+function finishChallenge(){
+  S.phase="done";
+  var score=Math.round(S.score);
+  var rank=score>=9000?"S":score>=6500?"A":score>=4200?"B":score>=2200?"C":"D";
+  $("rankLetter").textContent=rank;
+  $("resultTitle").textContent=rank==="S"?"渦輪大師！🏆":rank==="A"?"漂亮的駕駛！":"挑戰完成！";
+  $("rScore").textContent=score.toLocaleString();
+  $("rPerfect").textContent=S.perfects;
+  $("rTop").textContent=Math.round(S.topSpeed)+" km/h";
+  $("rDist").textContent=Math.round(S.dist).toLocaleString()+"m";
+  $("rBlowLabel").textContent=CAR().na?"VTEC":CAR().f1?"砰砰砰":"BLOW-OFF";
+  $("rBlow").textContent=CAR().na?S.vtecCount:CAR().f1?S.backfires:S.blowoffs;
+  $("rCombo").textContent="x"+S.maxCombo;
+  $("resultOverlay").hidden=false;
+  perfectDing(); setTimeout(perfectDing,220);
+}
+
+/* ============ MODES / TABS ============ */
+var learnStep=0, learnT=0;
+function syncTabs(){
+  document.body.dataset.mode=S.mode;
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected", t.dataset.mode===S.mode ? "true":"false");
+  });
+  $("learnPanel").hidden = S.mode!=="learn";
+  $("comparePanel").hidden = S.mode!=="compare";
+  $("goalsPanel").style.display = (S.mode==="challenge") ? "" : "none";
+  $("hudTimeLabel").textContent = S.mode==="challenge" ? "TIME" : "FREE";
+  syncBovUI();
+}
+function setMode(m){
+  initAudio();
+  S.mode=m; syncTabs();
+  if(m==="challenge"){
+    resetRun(); S.phase="ready";
+    $("startOverlay").hidden=false; $("resultOverlay").hidden=true; $("countOverlay").hidden=true;
+  }else if(m==="free"){
+    resetRun(); S.phase="run";
+    $("startOverlay").hidden=true; $("resultOverlay").hidden=true; $("countOverlay").hidden=true;
+    popup("自由駕駛 🌃","good");
+  }else if(m==="learn"){
+    S.phase="ready"; learnT=0;
+    $("startOverlay").hidden=true; $("resultOverlay").hidden=true; $("countOverlay").hidden=true;
+    renderStep();
+  }else if(m==="compare"){
+    S.phase="ready";
+    $("startOverlay").hidden=true; $("resultOverlay").hidden=true; $("countOverlay").hidden=true;
+    drawWaves();
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click",function(){ setMode(t.dataset.mode); });
+});
+function syncBovUI(){
+  var naGame=(CAR().na||CAR().f1) && S.mode!=="learn" && S.mode!=="compare";
+  $("modeBov").disabled=naGame; $("modeSurge").disabled=naGame;
+  var note=$("bovNote");
+  if(naGame){
+    note.style.display="block";
+    note.textContent=CAR().f1
+      ?"RB21 是 19,000 轉自然進氣 V10，沒有渦輪也沒有洩壓閥——它的招牌是偏時點火：收油、降檔、換檔砰！砰！砰！噴火。"
+      :"NSX 是自然進氣，沒有渦輪也沒有洩壓閥——衝過 5,800 轉，聽 VTEC 切換的聲浪驟變。";
+  }else note.style.display="none";
+  $("alsRow").hidden=!CAR().f1;
+  syncAlsBtn();
+  $("boostName").textContent=CAR().na?"VTEC":CAR().f1?"V10 POWER":"TURBO";
+  $("stValveK").textContent=CAR().na?"VTEC":CAR().f1?"偏時點火":"洩壓閥";
+  $("stPressureK").textContent=CAR().na?"進氣方式":CAR().f1?"排氣基頻":"進氣管壓力";
+}
+function setBov(has){
+  if((CAR().na||CAR().f1) && S.mode!=="learn" && S.mode!=="compare"){ popup(CAR().f1?"RB21 無渦輪，收油聽砰砰砰！":"NSX 無渦輪，VTEC 才是主角","sound"); return; }
+  S.hasBov=has;
+  $("modeBov").setAttribute("aria-pressed",has?"true":"false");
+  $("modeSurge").setAttribute("aria-pressed",has?"false":"true");
+  if(has) popup("有洩壓閥 PTSSS","sound"); else popup("無洩壓閥 STU-TU-TU","sound");
+}
+$("modeBov").addEventListener("click",function(){initAudio();if((CAR().na||CAR().f1)&&S.mode!=="learn"&&S.mode!=="compare")return;setBov(true);playPtsss(.9);S.bovAnim=1;});
+$("modeSurge").addEventListener("click",function(){initAudio();if((CAR().na||CAR().f1)&&S.mode!=="learn"&&S.mode!=="compare")return;setBov(false);playStututu(.9);S.surgeAnim=1;});
+function syncAlsBtn(){
+  var b=$("alsToggle"); if(!b) return;
+  b.setAttribute("aria-pressed",S.alsOn?"true":"false");
+  b.textContent=S.alsOn?"💥 偏時點火：開":"偏時點火：關";
+}
+$("alsToggle").addEventListener("click",function(){
+  initAudio(); S.alsOn=!S.alsOn; syncAlsBtn();
+  if(S.alsOn) triggerAls(1.15,.9,9);
+  else popup("偏時點火已關","bad");
+});
+$("alsTest").addEventListener("click",function(){
+  initAudio();
+  if(!S.alsOn){ S.alsOn=true; syncAlsBtn(); }
+  if(muted) popup("目前靜音中 — 先按上方 🔊 音效開","bad");
+  triggerAls(1.3,1,12);
+});
+$("startBtn").addEventListener("click",startChallenge);
+$("againBtn").addEventListener("click",startChallenge);
+$("restartBtn").addEventListener("click",function(){
+  if(S.mode==="challenge") startChallenge();
+  else if(S.mode==="free") setMode("free");
+  else setMode("challenge");
+});
+$("fsBtn").addEventListener("click",function(){
+  initAudio();
+  var el=document.querySelector(".stage-card");
+  try{
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(el.requestFullscreen){
+      var p=el.requestFullscreen();
+      if(p&&p.catch) p.catch(function(){ popup("此環境不支援全螢幕，橫向手機也可以玩","bad"); });
+    }else{ popup("此環境不支援全螢幕，橫向手機也可以玩","bad"); }
+  }catch(e){ popup("此環境不支援全螢幕，橫向手機也可以玩","bad"); }
+});
+$("muteBtn").addEventListener("click",function(){
+  initAudio(); muted=!muted;
+  if(master) master.gain.value=muted?0:0.9;
+  $("muteBtn").textContent=muted?"🔇 靜音":"🔊 音效開";
+});
+
+
+/* ============ GARAGE / CAR SELECT ============ */
+function setGarageCollapsed(collapsed){
+  $("garage").classList.toggle("collapsed",collapsed);
+  $("garageToggle").textContent=collapsed?"展開選車 ▼":"收合選車 ▲";
+}
+$("garageToggle").addEventListener("click",function(){
+  setGarageCollapsed(!$("garage").classList.contains("collapsed"));
+});
+function buildGarage(){
+  var grid=$("garageGrid"); grid.innerHTML="";
+  CARS.forEach(function(car,idx){
+    var card=document.createElement("div");
+    card.className="car-card"; card.id="car-"+car.id;
+    var specs=car.specs.map(function(sp){
+      return '<div class="spec"><span>'+sp[0]+'</span><span class="track"><span class="fill" style="display:block;width:'+sp[1]+'%;background:'+car.color.body+'"></span></span><span>'+sp[1]+'</span></div>';
+    }).join("");
+    card.innerHTML=
+      '<canvas width="220" height="92" aria-label="'+car.name+' 像素外型"></canvas>'+
+      '<div class="car-name">'+(idx+1)+'. '+car.name+'</div>'+
+      '<div class="car-engine">'+car.engine+'</div>'+
+      '<div class="car-sound">'+car.sound+'</div>'+specs+
+      '<div class="car-acoustic">'+car.acoustics+'</div>'+
+      '<div class="car-meta">'+car.meta+'<br>'+car.specNote+'</div>'+
+      '<div class="car-actions"><button type="button" class="pick-btn">選這台</button>'+
+      '<button type="button" class="listen-btn">🔊 試聽引擎</button></div>';
+    grid.appendChild(card);
+    drawCarPreview(card.querySelector("canvas"),car);
+    card.querySelector(".pick-btn").addEventListener("click",function(){ selectCar(car.id,true); });
+    card.querySelector(".listen-btn").addEventListener("click",function(){ selectCar(car.id,true); });
+  });
+}
+function selectCar(id,preview){
+  initAudio();
+  S.carId=id;
+  var car=CAR();
+  CARS.forEach(function(c){
+    var el=$("car-"+c.id);
+    if(el){
+      el.classList.toggle("selected",c.id===id);
+      el.querySelector(".pick-btn").textContent=c.id===id?"✓ 已選擇":"選這台";
+    }
+  });
+  $("curCarLabel").textContent="· 目前："+car.name;
+  $("startCarLine").innerHTML="目前車輛：<b style='color:#ffb020'>"+car.name+"</b>（"+car.engine+"）";
+  updateZone(); syncBovUI();
+  refreshGoalDefs(); buildGoals(); updateGoals(false);
+  if(S.phase!=="run"&&S.phase!=="count"){
+    S.rpm=car.idle; S.boost=0; S.gear=1; S.vtecMix=0;
+    if(S.phase==="ready") S.speed=0;
+  }else{
+    S.rpm=clamp(S.rpm,car.idle,car.redline);
+  }
+  popup(car.name+" · "+car.engine.split(" ")[0],"good");
+  if(preview) startPreview();
+}
+function startPreview(){
+  if(S.phase==="run"||S.phase==="count"){ popup("比賽進行中，先專心開車！","bad"); return; }
+  if(S.mode==="learn"||S.mode==="compare") setMode("free");
+  initAudio();
+  var car=CAR();
+  S.previewDur=car.id==="rx7"||car.na?3.6:3.1;
+  S.previewT=S.previewDur; S.previewLifted=false; S.previewVtec=false; S.previewVvis=false;
+  popup(car.engine.split(" ")[0]+" · "+car.acoustics.split("；")[0].replace("聲學：",""),"sound");
+}
+function previewDemo(dt){
+  var car=CAR(), dur=S.previewDur||3.1;
+  S.previewT-=dt;
+  var e=dur-Math.max(0,S.previewT), p=e/dur;
+  // idle hold (hear brap / V10 hunt / smooth six) -> full rev -> lift-off
+  var idleEnd=.26, revEnd=.68;
+  var throttle=p>=idleEnd&&p<revEnd, rpm;
+  var peak=car.redline*(car.f1?.99:.97);
+  if(p<idleEnd) rpm=car.idle*(car.f1?1+Math.sin(e*23)*.035:1);
+  else if(p<revEnd){ var u=(p-idleEnd)/(revEnd-idleEnd); rpm=car.idle+(peak-car.idle)*(u*u*(3-2*u)); }
+  else rpm=car.idle+(peak-car.idle)*Math.exp(-(p-revEnd)*9);
+  var boost=0;
+  if(!car.na&&!car.f1){
+    boost=throttle?clamp((rpm-car.boostFrom)/(car.redline-car.boostFrom),0,1)*car.boostMax*.95
+                  :(p>=revEnd?car.boostMax*.9*Math.exp(-(p-revEnd)*11):0);
+  }
+  if(car.na&&throttle&&rpm>=4750&&!S.previewVvis){
+    S.previewVvis=true; popup("VVIS 進氣切換","sound");
+  }
+  if(car.na&&throttle&&rpm>=car.vtecRpm&&!S.previewVtec){
+    S.previewVtec=true; playVtec(); popup("VTEC 啟動！","sound");
+  }
+  if(p>=revEnd&&!S.previewLifted){
+    S.previewLifted=true;
+    if(car.na){ playBackfire(.4); }
+    else if(car.f1){ triggerAls(1.3,1,12); }
+    else if(S.hasBov){ playPtsss(1.05); S.bovAnim=1; popup("PTSSS","sound"); }
+    else { playStututu(1.05,.92); S.surgeAnim=1; popup("STU-TU-TU","sound"); }
+    if(car.id==="rx7") setTimeout(function(){playBackfire(1.05)},150);
+  }
+  S.rpm=rpm; S.boost=boost;
+  S.speed=lerp(S.speed,throttle?70:0,dt*2);
+  S.scroll+=S.speed*dt*2.6; S.wheelRot+=S.speed*dt*.16;
+  S.bovAnim=Math.max(0,S.bovAnim-dt*1.4); S.surgeAnim=Math.max(0,S.surgeAnim-dt*1.1);
+  S.flame=Math.max(0,S.flame-dt*2.2); S.shake=Math.max(0,S.shake-dt*7);
+  return {rpm:rpm,boost:boost,throttle:throttle,
+          bovOpen:S.bovAnim>0.25?1:0,surge:S.surgeAnim>0.2?1:0,trapped:0};
+}
+
+/* ============ INPUT ============ */
+function holdButton(el,on,off){
+  var start=function(e){ e.preventDefault(); initAudio(); on(); };
+  var end=function(e){ e.preventDefault(); off(); };
+  el.addEventListener("pointerdown",start);
+  el.addEventListener("pointerup",end);
+  el.addEventListener("pointerleave",end);
+  el.addEventListener("pointercancel",end);
+  el.addEventListener("contextmenu",function(e){e.preventDefault()});
+}
+holdButton($("btnGas"),function(){setThrottle(true)},function(){setThrottle(false)});
+holdButton($("btnBrake"),function(){S.brake=true;$("btnBrake").classList.add("held")},
+  function(){S.brake=false;$("btnBrake").classList.remove("held")});
+$("btnUp").addEventListener("pointerdown",function(e){e.preventDefault();shiftUp()});
+$("btnDown").addEventListener("pointerdown",function(e){e.preventDefault();shiftDown()});
+var keys={};
+window.addEventListener("keydown",function(e){
+  if(e.repeat) return;
+  var k=e.key.toLowerCase();
+  if([" ","arrowup","arrowdown"].indexOf(k)>=0) e.preventDefault();
+  initAudio();
+  if(k==="w"||k==="arrowup") setThrottle(true);
+  else if(k==="s"||k==="arrowdown"){ S.brake=true; $("btnBrake").classList.add("held"); }
+  else if(k==="e"||k===" ") shiftUp();
+  else if(k==="q") shiftDown();
+  else if(k==="b") setBov(!S.hasBov);
+  else if(k>="1"&&k<="5"&&CARS[Number(k)-1]) selectCar(CARS[Number(k)-1].id,true);
+  else if(k==="c"){ var ci=CARS.indexOf(CAR()); selectCar(CARS[(ci+1)%CARS.length].id,true); }
+  else if(k==="m") $("muteBtn").click();
+  else if(k==="enter" && S.mode==="challenge" && S.phase!=="run" && S.phase!=="count") startChallenge();
+});
+window.addEventListener("keyup",function(e){
+  var k=e.key.toLowerCase();
+  if(k==="w"||k==="arrowup") setThrottle(false);
+  else if(k==="s"||k==="arrowdown"){ S.brake=false; $("btnBrake").classList.remove("held"); }
+});
+window.addEventListener("pointerdown",initAudio);
+window.addEventListener("pointerup",initAudio);
+window.addEventListener("touchend",initAudio);
+
+/* ============ LEARN STEPS ============ */
+var STEPS=[
+ {title:"1️⃣ 渦輪是什麼？廢氣不要浪費",
+  body:"引擎排出的廢氣本來直接丟掉。渦輪增壓器把廢氣先拿來<span class='p'>推一個小風扇（渦輪葉輪）</span>，同軸的另一邊連著<span class='c'>壓縮葉輪</span>，把更多空氣硬擠進引擎。空氣多、油也噴得多，馬力就大。看剖面圖：左邊橙色廢氣、右邊藍色進氣，中間同一根軸。"},
+ {title:"2️⃣ 踩油門：廢氣推動葉輪越轉越快",
+  body:"踩下油門，引擎轉速上升，廢氣流量變大，渦輪葉輪被推到每分鐘十幾萬轉。剖面圖裡橙色粒子流速變快、葉輪越轉越模糊，就是這個狀態。轉速還沒上來時增壓不明顯，這叫<b>渦輪遲滯（Turbo Lag）</b>。"},
+ {title:"3️⃣ 壓縮空氣：藍色管路壓力上升",
+  body:"壓縮葉輪把空氣壓進進氣管，壓力從 0 一路升到 <b>1.0 bar 以上</b>（HUD 的 TURBO 條）。節氣門開著，這些高壓空氣順利衝進引擎燃燒，車子加速。壓力越高，放開油門時的聲音就越大。"},
+ {title:"4️⃣ 放油門：節氣門關閉，空氣被困住了！",
+  body:"放開油門的瞬間，節氣門「啪」地關閉，但渦輪還在高速旋轉、還在往管子裡壓空氣。高壓空氣撞上關閉的節氣門，無路可去——就像<b>壓力鍋蓋緊蓋子還繼續加熱</b>。這股空氣必須找出口，否則會出事。"},
+ {title:"5️⃣ 有洩壓閥：PTSSS——順暢排出",
+  body:"洩壓閥（Blow-Off Valve）偵測到放油門就打開，把被困的空氣<span class='c'>排到大氣中</span>，發出「<b>PTSSS——</b>」的長嘶聲。壓力瞬間釋放，葉輪不受衝擊、保持轉速，下一腳油門增壓馬上回來。按播放聽聽看。",sound:"ptsss"},
+ {title:"6️⃣ 無洩壓閥：STU-TU-TU——空氣回衝葉輪",
+  body:"沒有洩壓閥，被困的空氣只能<span class='p'>逆流回衝壓縮葉輪</span>，被高速旋轉的葉片一刀一刀切開，發出連續的「<b>STU-TU-TU-TU</b>」，一開始密而高、後面疏而低，跟著渦輪轉速一起掉下來。這叫<b>壓縮機喘振（Compressor Surge）</b>。剖面圖裡藍色粒子倒流、葉輪抖動，就是它。聲音帥，但葉輪每次都被打。",sound:"stu"},
+ {title:"7️⃣ 總結：你選哪一種？",
+  body:"<span class='c'>PTSSS</span> = 正確洩壓，保護渦輪、反應快；<span class='p'>STU-TU-TU</span> = 喘振聲浪，帥但傷渦輪。很多車主故意拆洩壓閥換聲浪。在這個遊戲裡兩種都能玩：切到挑戰模式，目標裡有「STU-TU-TU ×3」，記得切換成無洩壓閥再放油門！四大天王裡 GT-R、Supra、RX-7 都是渦輪車，唯獨 NSX 是自然進氣 VTEC——它沒有洩壓聲，招牌是高轉切換凸輪的咆哮。第五台 RB21 則是 F1 的 3.0L V10 自然進氣，紅線直上 19,000 轉——排氣基頻衝到約 1,600Hz、高階諧波拉滿，是那種穿透耳膜的尖銳嘶吼，跟四大天王完全是兩個世界。"}
+];
+function renderStep(){
+  var st=STEPS[learnStep];
+  $("stepTitle").textContent=st.title;
+  $("stepBody").innerHTML=st.body;
+  $("stepPrev").disabled=learnStep===0;
+  $("stepNext").textContent=learnStep===STEPS.length-1?"去挑戰模式 🏁":"下一步 →";
+  $("stepSound").hidden=!st.sound;
+  learnT=0;
+  var dots=$("stepDots"); dots.innerHTML="";
+  STEPS.forEach(function(_,i){
+    var d=document.createElement("button");
+    d.className="dot"+(i===learnStep?" on":""); d.type="button";
+    d.setAttribute("aria-label","第 "+(i+1)+" 步");
+    d.addEventListener("click",function(){learnStep=i;renderStep()});
+    dots.appendChild(d);
+  });
+  // sync BOV toggle with step 5/6 for the demo
+  if(learnStep===4) setBovSilent(true);
+  if(learnStep===5) setBovSilent(false);
+}
+function setBovSilent(has){
+  S.hasBov=has;
+  $("modeBov").setAttribute("aria-pressed",has?"true":"false");
+  $("modeSurge").setAttribute("aria-pressed",has?"false":"true");
+}
+$("stepPrev").addEventListener("click",function(){ if(learnStep>0){learnStep--;renderStep()} });
+$("stepNext").addEventListener("click",function(){
+  if(learnStep<STEPS.length-1){learnStep++;renderStep()}
+  else setMode("challenge");
+});
+$("stepSound").addEventListener("click",function(){
+  initAudio();
+  var s=STEPS[learnStep].sound;
+  if(s==="ptsss"){ playPtsss(1.1); S.bovAnim=1; }
+  if(s==="stu"){ playStututu(1.1); S.surgeAnim=1; S.shake=2; }
+});
+/* demo parameters per learn step: returns {rpm,boost,throttle,bovOpen,surge} */
+function learnDemo(t){
+  var cyc=t%4.4; // 0-2.6 build, 2.6 lift event, rest idle
+  var build=clamp(cyc/2.6,0,1), ease=build*build*(3-2*build);
+  switch(learnStep){
+    case 0: return {rpm:2600,boost:.25,throttle:true,bovOpen:0,surge:0};
+    case 1: return {rpm:1500+ease*5200,boost:ease*.8,throttle:true,bovOpen:0,surge:0};
+    case 2: return {rpm:4200+ease*2600,boost:.3+ease*1.05,throttle:true,bovOpen:0,surge:0};
+    case 3:
+      if(cyc<2.6) return {rpm:3800+ease*3000,boost:.3+ease*1.05,throttle:true,bovOpen:0,surge:0};
+      return {rpm:2400,boost:1.25,throttle:false,bovOpen:0,surge:0,trapped:1};
+    case 4:
+      if(cyc<2.6) return {rpm:3800+ease*3000,boost:.3+ease*1.05,throttle:true,bovOpen:0,surge:0};
+      var k=clamp((cyc-2.6)/.9,0,1);
+      return {rpm:2600,boost:1.3*(1-k)+.05,throttle:false,bovOpen:cyc<3.6?1:0,surge:0};
+    case 5:
+      if(cyc<2.6) return {rpm:3800+ease*3000,boost:.3+ease*1.05,throttle:true,bovOpen:0,surge:0};
+      var k2=clamp((cyc-2.6)/1.1,0,1);
+      return {rpm:2600,boost:1.3*(1-k2)+.08,throttle:false,bovOpen:0,surge:cyc<3.8?1:0};
+    default:
+      if(cyc<2.2) return {rpm:3800+ease*3000,boost:.3+ease*1.05,throttle:true,bovOpen:0,surge:0};
+      return {rpm:2600,boost:.15,throttle:false,bovOpen:0,surge:0};
+  }
+}
+var lastDemoCycle=-1;
+function maybeDemoSound(demo){
+  if(S.mode!=="learn") return;
+  var cyc=Math.floor(learnT/4.4), ph=learnT%4.4;
+  if(ph>2.6 && lastDemoCycle!==cyc){
+    lastDemoCycle=cyc;
+    if(learnStep===4){ playPtsss(1); S.bovAnim=1; }
+    if(learnStep===5){ playStututu(1); S.surgeAnim=1; }
+  }
+}
+
+/* ============ WAVEFORMS ============ */
+var wavePlay={ptsss:-9,stu:-9}, waveDur={ptsss:.85,stu:1.1};
+function waveData(kind){
+  var n=260,out=[],seed=kind==="ptsss"?7:13;
+  function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+  // stu mirrors the synth schedule: pulses start dense, gaps widen and
+  // heights fall as the turbo spools down, over a faint bed of rushing air
+  var centers=[],ct=.03,cgap=.045,pi;
+  for(pi=0;pi<13;pi++){ centers.push(ct); ct+=cgap; cgap*=1.09; }
+  for(var i=0;i<n;i++){
+    var x=i/n,env;
+    if(kind==="ptsss"){
+      env=Math.min(1,x*22)*Math.exp(-x*3.4);
+      out.push((rnd()*2-1)*env);
+    }else{
+      env=.07*Math.exp(-x*2.2);
+      for(pi=0;pi<centers.length;pi++){
+        var pp=pi/(centers.length-1), dx=x-centers[pi]/ct;
+        var amp=(pi===0?.84:1)*(1-.7*pp*pp);
+        if(dx>=-.004) env=Math.max(env,amp*(dx<0?1+dx/.004:Math.exp(-dx*46)));
+      }
+      out.push((rnd()*2-1)*Math.min(1,env));
+    }
+  }
+  return out;
+}
+var WAVES={ptsss:waveData("ptsss"),stu:waveData("stu")};
+function drawWave(canvas,data,color,playT){
+  var ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+  ctx.fillStyle="#05081c"; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#26337a"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,H/2); ctx.lineTo(W,H/2); ctx.stroke();
+  for(var gx=0;gx<=4;gx++){ ctx.beginPath(); ctx.moveTo(W*gx/4,0); ctx.lineTo(W*gx/4,H); ctx.stroke(); }
+  ctx.fillStyle=color;
+  var bw=W/data.length;
+  for(var i=0;i<data.length;i++){
+    var h=Math.max(2,Math.abs(data[i])*(H-16));
+    ctx.fillRect(i*bw,H/2-h/2,Math.max(1,bw-1),h);
+  }
+  if(playT>=0&&playT<=1){
+    ctx.fillStyle="#fff"; ctx.fillRect(playT*W-1,0,3,H);
+  }
+}
+function drawWaves(){
+  var now=performance.now()/1000;
+  drawWave($("wavePtsss"),WAVES.ptsss,"#22d3ee",(now-wavePlay.ptsss)/waveDur.ptsss);
+  drawWave($("waveStu"),WAVES.stu,"#ff2e88",(now-wavePlay.stu)/waveDur.stu);
+}
+$("playPtsss").addEventListener("click",function(){
+  initAudio(); playPtsss(1.15,(CAR().na||CAR().f1)?carById("gtr"):CAR()); S.bovAnim=1; wavePlay.ptsss=performance.now()/1000;
+});
+$("playStu").addEventListener("click",function(){
+  initAudio(); waveDur.stu=playStututu(1.15,.92,(CAR().na||CAR().f1)?carById("supra"):CAR())||1.1; S.surgeAnim=1; wavePlay.stu=performance.now()/1000;
+});
+
+/* ============ SCENE DRAWING (480x270 pixel) ============ */
+var cv=$("game"), g=cv.getContext("2d");
+g.imageSmoothingEnabled=false;
+function R(x,y,w,h,c){ g.fillStyle=c; g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h)); }
+function seeded(n){ var x=Math.sin(n*127.1)*43758.5453; return x-Math.floor(x); }
+var exhaustP=[], smokeP=[];
+function drawScene(dt){
+  var W=480,H=270, t=S.time;
+  var shx=S.shake>0?(Math.random()-.5)*S.shake:0, shy=S.shake>0?(Math.random()-.5)*S.shake:0;
+  g.save(); g.translate(shx,shy);
+  // sky bands
+  var sky=["#050726","#0a0f3d","#131a52","#1d2568","#2a2a6e"];
+  sky.forEach(function(c,i){ R(0,i*30,W,30,c); });
+  R(0,150,W,40,"#3a2a63");
+  // stars
+  for(var i=0;i<70;i++){
+    var sx=seeded(i)*W, sy=seeded(i+100)*110;
+    if(Math.sin(t*2+i)>-0.4) R(sx,sy,2,2,i%5?"#cfe2ff":"#ffe9a8");
+  }
+  // moon (pixel circle)
+  var mx=408,my=38;
+  [[-12,-6,24,12],[-16,-2,32,4],[-8,-12,16,24]].forEach(function(r){R(mx+r[0],my+r[1],r[2],r[3],"#f5efce")});
+  R(mx-6,my-6,5,5,"#ddd3a8"); R(mx+4,my+3,4,4,"#ddd3a8");
+  // far skyline + Tokyo tower silhouette
+  var farOff=(S.scroll*0.12)%90;
+  for(var b=-1;b<7;b++){
+    var bx=b*90-farOff, bh=42+seeded(b+Math.floor(S.scroll*0.12/90))*55;
+    R(bx,190-bh,72,bh,"#141b4a");
+    for(var wy=0;wy<bh-12;wy+=9) for(var wx=0;wx<64;wx+=10)
+      if(seeded(b*31+wx*3+wy)>.55) R(bx+5+wx,196-bh+wy,4,5,"rgba(255,214,120,.75)");
+  }
+  var towerX=330-((S.scroll*0.12)%620);
+  if(towerX>-60){
+    g.fillStyle="#7a1f3d";
+    g.beginPath(); g.moveTo(towerX,190); g.lineTo(towerX+13,86); g.lineTo(towerX+17,86); g.lineTo(towerX+30,190);
+    g.lineTo(towerX+21,190); g.lineTo(towerX+15,128); g.lineTo(towerX+9,190); g.closePath(); g.fill();
+    R(towerX+13,72,4,16,"#ff5c6c"); if(Math.sin(t*3)>0) R(towerX+12,68,6,6,"#ff2e4d");
+    R(towerX+6,140,18,4,"#a82a4d"); R(towerX+10,112,10,4,"#a82a4d");
+  }
+  // near buildings with neon signs
+  var nearOff=(S.scroll*0.45)%150, signs=[["ラーメン","#ff2e88"],["カラオケ","#22d3ee"],["ターボ","#ffb020"],["24H","#2ee66b"],["ホテル","#b388ff"],["寿司","#ff7a1a"]];
+  for(var nb=-1;nb<5;nb++){
+    var idx=nb+Math.floor(S.scroll*0.45/150);
+    var nx=nb*150-nearOff, nh=78+seeded(idx*3+7)*52, nw=128;
+    R(nx,196-nh,nw,nh,"#0d1338");
+    R(nx,196-nh,nw,4,"#1c2766");
+    for(var wy2=0;wy2<nh-22;wy2+=13) for(var wx2=0;wx2<nw-18;wx2+=15)
+      if(seeded(idx*57+wx2+wy2*2)>.45) R(nx+8+wx2,204-nh+wy2,8,7,seeded(wx2+wy2)>.5?"rgba(255,220,140,.9)":"rgba(160,220,255,.85)");
+    var sign=signs[((idx%signs.length)+signs.length)%signs.length];
+    var sxx=nx+nw-30;
+    R(sxx,200-nh,22,Math.min(64,nh-16),"#070b26");
+    g.strokeStyle=sign[1]; g.lineWidth=2; g.strokeRect(sxx+.5,200-nh+.5,21,Math.min(64,nh-16)-1);
+    g.fillStyle=sign[1]; g.font="bold 12px 'DotGothic16',sans-serif"; g.textAlign="center";
+    g.shadowColor=sign[1]; g.shadowBlur=7;
+    var chars=sign[0].split("");
+    chars.forEach(function(ch,ci){ g.fillText(ch,sxx+11,216-nh+ci*14); });
+    g.shadowBlur=0;
+  }
+  // street: sidewalk + road
+  R(0,196,W,10,"#232a55"); R(0,206,W,64,"#161a33");
+  R(0,206,W,3,"#39448c");
+  var dashOff=S.scroll%56;
+  for(var d=-1;d<10;d++) R(d*56-dashOff,238,30,4,"#e8ecff");
+  R(0,262,W,4,"#ffb020");
+  // streetlights
+  var lampOff=S.scroll%170;
+  for(var L=-1;L<4;L++){
+    var lx=L*170-lampOff+40;
+    R(lx,150,4,56,"#2c376e"); R(lx,150,26,4,"#2c376e");
+    g.fillStyle="rgba(255,230,160,.16)";
+    g.beginPath(); g.moveTo(lx+18,156); g.lineTo(lx+34,156); g.lineTo(lx+52,212); g.lineTo(lx,212); g.closePath(); g.fill();
+    R(lx+19,152,14,5,"#ffe9a8");
+  }
+  // speed lines
+  if(S.speed>110){
+    g.strokeStyle="rgba(190,230,255,.5)"; g.lineWidth=2;
+    for(var s2=0;s2<7;s2++){
+      var ly=90+seeded(s2+Math.floor(t*14))*110, lx2=((seeded(s2*9)*W - t*(300+S.speed*2))%W+W)%W;
+      g.beginPath(); g.moveTo(lx2,ly); g.lineTo(lx2+26+S.speed*.12,ly); g.stroke();
+    }
+  }
+  drawCar(dt);
+  // particles
+  exhaustP=exhaustP.filter(function(p){return p.life>0});
+  exhaustP.forEach(function(p){
+    p.x-=p.vx*dt; p.y+=p.vy*dt; p.life-=dt;
+    g.globalAlpha=clamp(p.life*1.6,0,.75);
+    R(p.x,p.y,p.s,p.s,p.c);
+  });
+  g.globalAlpha=1;
+  g.restore();
+  if(S.bangFlash>0.02){
+    g.fillStyle="rgba(255,140,30,"+(S.bangFlash*.20).toFixed(3)+")";
+    g.fillRect(0,0,W,H);
+    g.font="900 34px 'Noto Sans TC',sans-serif"; g.textAlign="left";
+    g.fillStyle="#ffd500"; g.shadowColor="#ff7a1a"; g.shadowBlur=16;
+    g.fillText("砰！",86,218);
+    g.shadowBlur=0;
+  }
+}
+/* ---- per-car pixel bodywork (own drawing, side profile) ---- */
+var PROFILES={
+ gtr:  {body:[[4,50],[6,34],[26,30],[52,15],[68,8],[114,7],[142,18],[178,29],[200,35],[202,50],[198,58],[170,60],[162,47],[144,47],[136,60],[60,60],[52,47],[32,47],[24,60],[6,58]],
+        glass:[[58,16],[72,10],[110,10],[134,19],[104,21],[66,21]], door:102, badge:"RB26"},
+ supra:{body:[[4,52],[8,36],[30,31],[58,20],[78,11],[116,10],[140,22],[182,30],[204,38],[206,52],[200,59],[172,60],[164,47],[146,47],[138,60],[62,60],[54,47],[34,47],[26,60],[6,58]],
+        glass:[[64,21],[82,13],[112,13],[134,23],[104,24],[70,24]], door:104, badge:"2JZ"},
+ rx7:  {body:[[6,54],[10,40],[34,34],[62,22],[84,14],[118,13],[142,24],[180,32],[202,40],[204,53],[198,59],[172,60],[164,48],[146,48],[138,60],[62,60],[54,48],[34,48],[26,60],[8,58]],
+        glass:[[68,23],[88,16],[114,16],[136,25],[106,26],[74,26]], door:106, badge:"13B"},
+ nsx:  {body:[[2,50],[4,36],[34,29],[62,14],[82,8],[118,9],[140,20],[176,29],[202,36],[204,50],[200,58],[172,60],[164,47],[146,47],[138,60],[60,60],[52,47],[32,47],[24,60],[4,58]],
+        glass:[[66,16],[86,10],[114,11],[134,20],[104,21],[72,21]], door:112, badge:"VTEC"},
+ f1:   {body:[[0,0],[1,0],[1,1],[0,1]],glass:[[0,0],[1,0],[1,1],[0,1]],door:100,badge:"21"}
+};
+function drawCarShape(ctx,car,x,y,scale,wheelRot,flame){
+  if(car.profile==="f1"){ drawF1Shape(ctx,car,x,y,scale,wheelRot,flame); return; }
+  var C=car.color,P=PROFILES[car.profile];
+  function rr(rx,ry,rw,rh,col){ ctx.fillStyle=col; ctx.fillRect(x+rx*scale,y+ry*scale,rw*scale,rh*scale); }
+  function poly(pts,col){ ctx.fillStyle=col; ctx.beginPath();
+    pts.forEach(function(pt,i){ var px=x+pt[0]*scale,py=y+pt[1]*scale; i?ctx.lineTo(px,py):ctx.moveTo(px,py); });
+    ctx.closePath(); ctx.fill(); }
+  function circ(cx,cy,r,col){ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x+cx*scale,y+cy*scale,r*scale,0,Math.PI*2); ctx.fill(); }
+  // wing (behind body)
+  if(car.wing==="gtr"){
+    rr(4,8,7,24,C.deep); rr(26,8,7,20,C.deep); rr(-8,2,48,7,C.dark); rr(-8,2,48,3,C.light);
+  }else if(car.wing==="hoop"){
+    ctx.strokeStyle=C.deep; ctx.lineWidth=7*scale; ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(x+12*scale,y+36*scale);
+    ctx.quadraticCurveTo(x+10*scale,y+2*scale,x+34*scale,y+3*scale);
+    ctx.quadraticCurveTo(x+54*scale,y+4*scale,x+50*scale,y+30*scale);
+    ctx.stroke();
+    rr(2,0,58,5,C.dark); rr(2,0,58,2,C.light);
+  }else if(car.wing==="low"){
+    rr(8,24,6,14,C.deep); rr(28,24,6,12,C.deep); rr(-2,18,44,6,C.dark); rr(-2,18,44,2,C.light);
+  }else{ // nsx lip
+    poly([[0,34],[26,29],[30,34],[4,38]],C.accent);
+  }
+  // body
+  poly(P.body,C.body);
+  rr(8,50,190,6,C.dark);                       // lower shading
+  rr(30,29,142,4,C.light);                     // shoulder highlight
+  if(car.id==="nsx") poly([[60,15],[82,8],[118,9],[128,14],[84,13],[66,19]],C.accent); // black roof
+  // glasshouse
+  poly(P.glass,"#0b1e3f");
+  rr(P.door-6,10,4,12,C.body);
+  ctx.fillStyle="rgba(140,210,255,.55)";
+  ctx.beginPath();
+  var gx=P.glass[1][0];
+  ctx.moveTo(x+(gx+2)*scale,y+(P.glass[1][1]+2)*scale);
+  ctx.lineTo(x+(gx+20)*scale,y+(P.glass[1][1]+2)*scale);
+  ctx.lineTo(x+(gx+10)*scale,y+(P.glass[4][1]-1)*scale);
+  ctx.lineTo(x+(gx-4)*scale,y+(P.glass[4][1]-1)*scale);
+  ctx.closePath(); ctx.fill();
+  // door, handle, skirt, stripe
+  rr(P.door,23,3,30,C.deep); rr(P.door+6,28,14,3,C.deep);
+  rr(58,54,80,5,C.deep);
+  rr(8,43,190,3,C.accent);
+  // badge plate on rear quarter
+  rr(14,20,30,10,"rgba(4,8,28,.72)");
+  ctx.fillStyle="#fff"; ctx.font="900 "+Math.max(7,8*scale)+"px 'Press Start 2P',monospace";
+  ctx.textAlign="center"; ctx.fillText(P.badge,x+29*scale,y+28*scale);
+  // model-specific details
+  if(car.id==="nsx"){ // side intake scoop (mid-engine)
+    poly([[52,32],[84,30],[88,46],[56,48]],"#10131f");
+    poly([[58,35],[80,34],[82,43],[60,44]],"#232a3d");
+  }
+  if(car.id==="rx7") rr(126,34,16,8,C.deep);          // front fender vent
+  if(car.id==="supra") rr(122,36,20,6,C.deep);        // side vent
+  if(car.id==="gtr"){                                  // rear fender flare
+    ctx.strokeStyle=C.deep; ctx.lineWidth=3*scale;
+    ctx.beginPath(); ctx.arc(x+42*scale,y+54*scale,20*scale,Math.PI,Math.PI*2); ctx.stroke();
+  }
+  // taillights
+  if(car.tail==="quad"){
+    rr(4,32,38,13,"#10131f");
+    [14,29].forEach(function(off){ circ(off,38,5.5,"#ff2233"); circ(off-1,37,2,"#ff8a94"); });
+  }else if(car.tail==="cluster"){
+    rr(4,34,42,12,"#10131f");
+    [11,20,29,38].forEach(function(off,i){ circ(off,40,3.6,i===3?"#ffb020":"#ff2233"); });
+  }else if(car.tail==="oval"){
+    rr(6,37,40,10,"#10131f");
+    ctx.fillStyle="#ff2233";
+    ctx.beginPath(); ctx.ellipse(x+18*scale,y+42*scale,9*scale,3.6*scale,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x+36*scale,y+42*scale,7*scale,3.6*scale,0,0,Math.PI*2); ctx.fill();
+    circ(27,42,2.4,"#ffb020");
+  }else{ // nsx full-width bar
+    rr(3,34,46,8,"#7a0d1c"); rr(3,35,46,4,"#ff2233"); rr(20,34,12,8,"#10131f");
+  }
+  ctx.fillStyle="rgba(255,40,60,.28)";
+  ctx.beginPath(); ctx.ellipse(x+4*scale,y+38*scale,15*scale,8*scale,0,0,Math.PI*2); ctx.fill();
+  // headlights
+  if(car.id==="rx7"){ poly([[178,32],[196,37],[196,41],[180,38]],C.dark); rr(186,38,14,4,"#fff3c4"); }
+  else if(car.id==="nsx"){ poly([[182,31],[202,37],[202,41],[184,37]],"#fff3c4"); }
+  else if(car.id==="supra"){ ctx.fillStyle="#fff3c4"; ctx.beginPath();
+    ctx.ellipse(x+192*scale,y+40*scale,11*scale,4.5*scale,-.25,0,Math.PI*2); ctx.fill(); }
+  else { rr(186,35,14,6,"#fff3c4"); rr(186,35,14,2,"#fff"); }
+  rr(188,47,11,5,"#0a1030");
+  // exhaust + flame
+  rr(-2,53,11,5,"#9aa7c7"); rr(-4,54,4,3,"#39415e");
+  if(flame>0){
+    var big=car.id==="rx7"?1.7:car.na?.6:1;
+    var fl=(13+Math.random()*20*flame)*big;
+    ctx.fillStyle=car.na?"#6cc7ff":"#ff8c2e"; ctx.beginPath();
+    ctx.moveTo(x-4*scale,y+51*scale); ctx.lineTo(x-(4+fl)*scale,y+55*scale); ctx.lineTo(x-4*scale,y+59*scale);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle="#ffe066"; ctx.beginPath();
+    ctx.moveTo(x-4*scale,y+53*scale); ctx.lineTo(x-(4+fl*.55)*scale,y+55*scale); ctx.lineTo(x-4*scale,y+57*scale);
+    ctx.closePath(); ctx.fill();
+  }
+  drawWheelShape(ctx,car,x+42*scale,y+54*scale,16*scale,wheelRot);
+  drawWheelShape(ctx,car,x+154*scale,y+54*scale,16*scale,wheelRot);
+}
+/* RB21: own pixel drawing — navy body, yellow nose, red accents, halo,
+   front/rear wings, wide slicks. No logos or copied artwork. */
+function drawF1Shape(ctx,car,x,y,scale,wheelRot,flame){
+  var C=car.color;
+  function rr(rx,ry,rw,rh,col){ ctx.fillStyle=col; ctx.fillRect(x+rx*scale,y+ry*scale,rw*scale,rh*scale); }
+  function poly(pts,col){ ctx.fillStyle=col; ctx.beginPath();
+    pts.forEach(function(pt,i){ var px=x+pt[0]*scale,py=y+pt[1]*scale; i?ctx.lineTo(px,py):ctx.moveTo(px,py); });
+    ctx.closePath(); ctx.fill(); }
+  // rear wing (tall, with endplate + red tip)
+  rr(2,4,26,5,C.deep); rr(2,4,26,2,C.accent);          // main plane
+  rr(6,11,20,4,C.dark);                                  // flap
+  rr(12,15,5,20,C.deep);                                 // pylon
+  poly([[0,2],[9,2],[9,30],[0,34]],C.dark);              // endplate
+  rr(0,2,9,3,C.accent);
+  // diffuser + floor
+  poly([[14,52],[44,58],[44,64],[16,62]],"#14161f");
+  rr(38,60,128,4,"#14161f");                             // floor plank
+  rr(38,60,128,1,C.accent);
+  // engine cover + shark fin sweeping to the airbox
+  poly([[16,34],[52,26],[84,14],[96,10],[104,16],[100,34],[70,44],[30,46]],C.body);
+  poly([[30,32],[80,16],[94,11],[88,20],[46,36]],C.dark);
+  rr(84,4,20,9,C.deep); rr(84,4,20,3,C.accent);          // airbox intake
+  rr(88,7,12,4,"#05081c");
+  // sidepod
+  poly([[58,40],[104,36],[122,42],[118,58],[66,60],[54,50]],C.dark);
+  poly([[66,42],[100,39],[112,44],[70,48]],C.body);
+  rr(104,40,14,10,"#05081c");                            // radiator inlet
+  rr(60,52,52,3,C.accent);                               // red stripe
+  // cockpit + halo
+  poly([[96,30],[126,30],[132,42],[100,44]],"#0b1e3f");
+  ctx.strokeStyle=C.deep; ctx.lineWidth=4.5*scale; ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(x+94*scale,y+38*scale);
+  ctx.quadraticCurveTo(x+100*scale,y+16*scale,x+116*scale,y+16*scale);
+  ctx.quadraticCurveTo(x+132*scale,y+16*scale,x+136*scale,y+34*scale);
+  ctx.stroke();
+  ctx.strokeStyle=C.accent; ctx.lineWidth=1.6*scale;
+  ctx.beginPath();
+  ctx.moveTo(x+100*scale,y+22*scale);
+  ctx.quadraticCurveTo(x+116*scale,y+15*scale,x+131*scale,y+24*scale);
+  ctx.stroke();
+  rr(112,20,3,14,C.deep);                                // halo center strut
+  // driver helmet
+  ctx.fillStyle="#ffd500"; ctx.beginPath();
+  ctx.arc(x+112*scale,y+30*scale,7*scale,0,Math.PI*2); ctx.fill();
+  rr(112,27,8,4,"#14161f");                              // visor
+  rr(105,23,14,3,C.accent);
+  // nose cone tapering down to the front wing, yellow tip
+  poly([[128,34],[168,42],[196,50],[198,56],[164,54],[132,46]],C.body);
+  poly([[128,34],[168,42],[172,46],[134,40]],C.light);
+  poly([[176,46],[196,50],[198,56],[178,54]],"#ffd500");
+  ctx.fillStyle="#101a45"; ctx.font="900 "+Math.max(7,9*scale)+"px 'Press Start 2P',monospace";
+  ctx.textAlign="center"; ctx.fillText("21",x+152*scale,y+47*scale);
+  // front wing (multi-element, red endplate)
+  rr(168,60,40,4,C.deep); rr(172,55,34,3,C.dark); rr(176,51,26,3,C.body);
+  poly([[202,48],[208,48],[208,64],[202,64]],C.accent);
+  rr(168,60,40,1,"#ffd500");
+  // mirrors + suspension arms
+  rr(128,32,8,4,C.accent);
+  ctx.strokeStyle="#14161f"; ctx.lineWidth=2.4*scale;
+  [[52,44,40,52],[66,46,42,54],[140,44,158,52],[132,48,156,56]].forEach(function(a){
+    ctx.beginPath(); ctx.moveTo(x+a[0]*scale,y+a[1]*scale);
+    ctx.lineTo(x+a[2]*scale,y+a[3]*scale); ctx.stroke();
+  });
+  // exhaust (center rear) + flame
+  rr(12,36,10,5,"#9aa7c7"); rr(9,37,4,3,"#39415e");
+  if(flame>0){
+    var fl=20+Math.random()*46*flame;
+    ctx.fillStyle="#ff8c2e"; ctx.beginPath();
+    ctx.moveTo(x+9*scale,y+33*scale); ctx.lineTo(x+(9-fl*1.25)*scale,y+38.5*scale);
+    ctx.lineTo(x+9*scale,y+44*scale); ctx.closePath(); ctx.fill();
+    ctx.fillStyle="#6cc7ff"; ctx.beginPath();
+    ctx.moveTo(x+9*scale,y+35*scale); ctx.lineTo(x+(9-fl)*scale,y+38.5*scale);
+    ctx.lineTo(x+9*scale,y+42*scale); ctx.closePath(); ctx.fill();
+    ctx.fillStyle="#e2f4ff"; ctx.beginPath();
+    ctx.moveTo(x+9*scale,y+37*scale); ctx.lineTo(x+(9-fl*.5)*scale,y+38.5*scale);
+    ctx.lineTo(x+9*scale,y+40*scale); ctx.closePath(); ctx.fill();
+  }
+  // rain light
+  if(Math.sin(performance.now()/160)>0) rr(6,44,4,6,"#ff2233");
+  drawWheelShape(ctx,car,x+40*scale,y+51*scale,19*scale,wheelRot);
+  drawWheelShape(ctx,car,x+160*scale,y+53*scale,17*scale,wheelRot);
+}
+function drawWheelShape(ctx,car,cx,cy,r,rot){
+  ctx.fillStyle="#0a0a14"; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#1c1f2e"; ctx.beginPath(); ctx.arc(cx,cy,r*.78,0,Math.PI*2); ctx.fill();
+  if(car.f1){
+    ctx.fillStyle="#14161f"; ctx.beginPath(); ctx.arc(cx,cy,r*.8,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=car.color.accent; ctx.lineWidth=Math.max(2,r*.13);
+    ctx.beginPath(); ctx.arc(cx,cy,r*.86,0,Math.PI*2); ctx.stroke();
+    ctx.strokeStyle="#ffd500"; ctx.lineWidth=Math.max(1.6,r*.09);
+    ctx.beginPath(); ctx.arc(cx,cy,r*.62,rot,rot+Math.PI*1.25); ctx.stroke();
+    ctx.fillStyle="#2b3f9e"; ctx.beginPath(); ctx.arc(cx,cy,r*.34,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="#e8ecff"; ctx.beginPath(); ctx.arc(cx,cy,r*.13,0,Math.PI*2); ctx.fill();
+    return;
+  }
+  var spokes=car.id==="rx7"?10:car.id==="nsx"?7:car.id==="gtr"?6:5;
+  ctx.strokeStyle=car.color.wheel; ctx.lineWidth=Math.max(1.6,r*.16);
+  for(var i=0;i<spokes;i++){
+    var a=rot+i*Math.PI*2/spokes;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(a)*r*.68,cy+Math.sin(a)*r*.68); ctx.stroke();
+  }
+  ctx.fillStyle="#e8ecff"; ctx.beginPath(); ctx.arc(cx,cy,r*.2,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.25)"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(cx,cy,r*.94,Math.PI*1.05,Math.PI*1.55); ctx.stroke();
+}
+function drawCarPreview(canvas,car){
+  var ctx=canvas.getContext("2d");
+  ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#161a33"; ctx.fillRect(0,80,canvas.width,12);
+  ctx.fillStyle="#ffb020"; ctx.fillRect(0,80,canvas.width,2);
+  ctx.fillStyle="rgba(0,0,0,.5)";
+  ctx.beginPath(); ctx.ellipse(112,82,98,6,0,0,Math.PI*2); ctx.fill();
+  drawCarShape(ctx,car,10,12,.96,.6,0);
+}
+function drawCar(dt){
+  var car=CAR();
+  var brapShake=(car.id==="rx7"&&S.rpm<2800)?Math.sin(S.time*52)*1.3:0;
+  var bob=(S.speed>4?Math.sin(S.time*22)*0.7:Math.sin(S.time*30)*0.35*(S.rpm/car.maxRpm))+brapShake;
+  var pitch=S.throttle&&S.phase==="run"?-1.2:(S.brake?1.4:0);
+  var x=128, y=194+bob+pitch;
+  g.fillStyle=car.color.glow;
+  g.beginPath(); g.ellipse(x+100,254,108,9,0,0,Math.PI*2); g.fill();
+  g.fillStyle="rgba(0,0,0,.5)";
+  g.beginPath(); g.ellipse(x+100,252,102,8,0,0,Math.PI*2); g.fill();
+  if(!car.f1){
+    g.fillStyle="rgba(255,240,180,.20)";
+    g.beginPath(); g.moveTo(x+198,y+36); g.lineTo(480,y+18); g.lineTo(480,y+62); g.lineTo(x+198,y+46); g.closePath(); g.fill();
+  }
+  drawCarShape(g,car,x,y,1,S.wheelRot,S.flame);
+  if(S.throttle&&Math.random()<.7)
+    exhaustP.push({x:car.f1?x+4:x-6,y:car.f1?y+38:y+53,vx:60+S.speed*.8+Math.random()*40,vy:(Math.random()-.7)*14,life:.5,s:3+Math.random()*4,c:car.na?"#dbe6ff":car.f1?"#bfe3ff":S.boost>.7?"#bfe3ff":"#8fa3c8"});
+  if(car.id==="rx7"&&S.rpm<2800&&Math.random()<.5)
+    exhaustP.push({x:x-6,y:y+53,vx:34+Math.random()*24,vy:(Math.random()-.6)*18,life:.45,s:4,c:"#ffd9a8"});
+  if(S.surgeAnim>0&&Math.random()<.8)
+    exhaustP.push({x:x-6,y:y+53,vx:40+Math.random()*30,vy:(Math.random()-.5)*30,life:.4,s:4,c:"#ffd1e3"});
+}
+
+/* ============ CUTAWAY DRAWING (480x330) ============ */
+var cc=$("cutaway"), c=cc.getContext("2d");
+c.imageSmoothingEnabled=false;
+var flowP=[]; // {kind:'ex'|'in'|'vent', t, lane, sp}
+var shaftRot=0;
+function spawnFlow(demo,dt){
+  var exRate=demo.throttle?clamp(demo.rpm/8000,0,1)*46:4;
+  var inRate=demo.throttle?clamp(demo.boost,0,1.4)*40:2;
+  if(Math.random()<exRate*dt) flowP.push({kind:"ex",t:0,lane:(Math.random()-.5)*16,sp:.55+Math.random()*.3});
+  if(Math.random()<inRate*dt) flowP.push({kind:"in",t:0,lane:(Math.random()-.5)*16,sp:.5+Math.random()*.3});
+  if(demo.bovOpen>0&&Math.random()<55*dt) flowP.push({kind:"vent",t:0,lane:(Math.random()-.5)*10,sp:.9+Math.random()*.5});
+  if(demo.surge>0&&Math.random()<40*dt) flowP.push({kind:"surge",t:0,lane:(Math.random()-.5)*16,sp:.7+Math.random()*.4});
+}
+function pipePath(kind,t){
+  // returns [x,y] along a route
+  function seg(pts,t){
+    var total=pts.length-1, f=clamp(t,0,.999)*total, i=Math.floor(f), u=f-i;
+    return [lerp(pts[i][0],pts[i+1][0],u), lerp(pts[i][1],pts[i+1][1],u)];
+  }
+  if(kind==="ex")  return seg([[36,262],[96,262],[128,238],[140,196],[168,168],[128,150],[96,120],[92,66]],t);
+  if(kind==="in")  return seg([[300,66],[300,116],[272,146],[238,162],[252,196],[300,214],[368,214],[408,214]],t);
+  if(kind==="vent")return seg([[330,196],[330,150],[330,108]],t);
+  if(kind==="surge")return seg([[368,214],[300,214],[252,196],[238,168],[262,140],[296,120]],t);
+  return [0,0];
+}
+function drawNA(demo,dt){
+  // NSX: no turbo — show intake + VTEC cam crossover instead
+  var W=480,H=330,car=CAR();
+  c.fillStyle="#070c28"; c.fillRect(0,0,W,H);
+  c.fillStyle="#141d4d";
+  for(var gx=12;gx<W;gx+=24) for(var gy=12;gy<H;gy+=24) c.fillRect(gx,gy,2,2);
+  function label(x,y,text,col,size){
+    c.font="900 "+(size||14)+"px 'Noto Sans TC',sans-serif"; c.textAlign="center";
+    c.fillStyle="rgba(4,8,28,.78)";
+    var w=c.measureText(text).width+12;
+    c.fillRect(x-w/2,y-13,w,19);
+    c.fillStyle=col; c.fillText(text,x,y+2);
+  }
+  label(240,34,"自然進氣 V6 · 無渦輪 · 無洩壓閥","#ffe9a8",15);
+  // intake trumpets
+  for(var i=0;i<3;i++){
+    var tx=90+i*56;
+    c.fillStyle="#39448c"; c.fillRect(tx-8,74,16,64);
+    c.fillStyle="#8fa3c8";
+    c.beginPath(); c.moveTo(tx-20,74); c.lineTo(tx+20,74); c.lineTo(tx+9,52); c.lineTo(tx-9,52); c.closePath(); c.fill();
+    if(demo.throttle&&Math.random()<.8)
+      flowP.push({kind:"na",t:0,lane:tx,sp:.9+Math.random()*.5});
+  }
+  label(146,166,"進氣喇叭口","#a5e3ff");
+  // throttle plate
+  var thx=300,thy=104;
+  c.fillStyle="#4a5578"; c.fillRect(thx-26,thy-13,52,26);
+  c.strokeStyle="#c7d2e8"; c.lineWidth=2; c.strokeRect(thx-26,thy-13,52,26);
+  var pa=demo.throttle?.18:1.35;
+  c.strokeStyle=demo.throttle?"#2ee66b":"#ff4757"; c.lineWidth=5;
+  c.beginPath();
+  c.moveTo(thx-Math.cos(pa)*22,thy-Math.sin(pa)*11);
+  c.lineTo(thx+Math.cos(pa)*22,thy+Math.sin(pa)*11);
+  c.stroke();
+  label(thx,150,demo.throttle?"節氣門開啟":"節氣門關閉",demo.throttle?"#2ee66b":"#ff8a94");
+  // engine block
+  c.fillStyle="#232c5e"; c.fillRect(356,64,84,104);
+  c.fillStyle="#2f3a78"; c.fillRect(356,64,84,14);
+  c.fillStyle="#39448c";
+  for(var j=0;j<3;j++) c.fillRect(366+j*26,90,16,58);
+  label(398,192,"C32B V6","#c9d6ff");
+  // cam lobes: low vs high (VTEC)
+  var on=demo.rpm>=car.vtecRpm;
+  function cam(cx,cy,big,active,col){
+    c.save(); c.translate(cx,cy); c.rotate(S.time*(demo.rpm/700));
+    c.fillStyle=active?col:"#39415e";
+    c.beginPath(); c.arc(0,0,17,0,Math.PI*2); c.fill();
+    c.beginPath();
+    c.moveTo(-8,-8); c.lineTo(0,big?-34:-24); c.lineTo(8,-8); c.closePath(); c.fill();
+    c.restore();
+    c.fillStyle="#fff"; c.beginPath(); c.arc(cx,cy,4,0,Math.PI*2); c.fill();
+  }
+  cam(150,238,false,!on,"#38bdf8");
+  cam(300,238,true,on,"#ffb020");
+  label(150,292,"低角度凸輪（省油順暢）",!on?"#a5e3ff":"#5f71c4",13);
+  label(300,292,"高角度凸輪 VTEC（聲浪驟變）",on?"#ffe9a8":"#5f71c4",13);
+  if(on&&demo.throttle){
+    c.fillStyle="#ffb020"; c.font="900 19px 'Press Start 2P',monospace"; c.textAlign="center";
+    if(Math.sin(S.time*10)>-0.3) c.fillText("VTEC!",398,226);
+  }
+  // rpm scale to crossover / redline
+  var bx=56,bw=368,by=312;
+  c.fillStyle="#0a1030"; c.fillRect(bx,by,bw,10);
+  c.strokeStyle="#4356b8"; c.lineWidth=1; c.strokeRect(bx,by,bw,10);
+  c.fillStyle=on?"#ffb020":"#38bdf8";
+  c.fillRect(bx,by,bw*clamp(demo.rpm/car.redline,0,1),10);
+  var vx=bx+bw*car.vtecRpm/car.redline;
+  c.fillStyle="#fff"; c.fillRect(vx-1,by-4,3,18);
+  label(vx,by-10,"5,800","#fff",11);
+  // intake particles
+  flowP=flowP.filter(function(p){return p.t<1});
+  flowP.forEach(function(p){
+    if(p.kind!=="na"){ p.t=1; return; }
+    p.t+=p.sp*dt;
+    var px=lerp(p.lane,392,p.t), py=lerp(58,104,Math.min(1,p.t*1.6));
+    c.globalAlpha=clamp(1.2-p.t,0,1);
+    c.fillStyle="#38bdf8"; c.fillRect(px-3,py-3,6,6);
+  });
+  c.globalAlpha=1;
+}
+function drawV10(demo,dt){
+  // RB21: NA V10 — exhaust primaries, overrun flames, 19,000 rpm scale
+  var W=480,H=330,car=CAR();
+  c.fillStyle="#070c28"; c.fillRect(0,0,W,H);
+  c.fillStyle="#141d4d";
+  for(var gx=12;gx<W;gx+=24) for(var gy=12;gy<H;gy+=24) c.fillRect(gx,gy,2,2);
+  function label(x,y,text,col,size){
+    c.font="900 "+(size||14)+"px 'Noto Sans TC',sans-serif"; c.textAlign="center";
+    c.fillStyle="rgba(4,8,28,.78)";
+    var w=c.measureText(text).width+12;
+    c.fillRect(x-w/2,y-13,w,19);
+    c.fillStyle=col; c.fillText(text,x,y+2);
+  }
+  label(240,34,"3.0L V10 自然進氣 · 無渦輪 · 無洩壓閥","#ffe9a8",15);
+  // cylinder banks
+  c.fillStyle="#232c5e"; c.fillRect(120,64,240,86);
+  c.fillStyle="#2f3a78"; c.fillRect(120,64,240,14);
+  for(var i=0;i<5;i++){
+    var cx=150+i*46;
+    var firing=demo.throttle&&Math.sin(S.time*40+i*2.2)>0.2;
+    c.fillStyle=firing?"#ffb020":"#39448c"; c.fillRect(cx-13,88,26,48);
+    // exhaust primary curving down to the collector
+    c.strokeStyle=firing?"#ff8c2e":"#7a4b2e"; c.lineWidth=7; c.lineCap="round";
+    c.beginPath(); c.moveTo(cx,136);
+    c.quadraticCurveTo(cx,186,240,208); c.stroke();
+  }
+  label(240,58,"V10 汽缸（每轉點火 5 次）","#c9d6ff",13);
+  // collector + tailpipe
+  c.fillStyle="#4a5578"; c.beginPath(); c.arc(240,212,17,0,Math.PI*2); c.fill();
+  c.fillStyle="#39415e"; c.fillRect(120,204,110,15);
+  c.fillStyle="#9aa7c7"; c.fillRect(104,206,18,11);
+  label(240,248,"排氣總管","#ffb98a");
+  // overrun flames + bangs
+  if(S.flame>0.08){
+    var fl=26+Math.random()*54*S.flame;
+    c.fillStyle="#ff8c2e"; c.beginPath();
+    c.moveTo(104,200); c.lineTo(104-fl,211); c.lineTo(104,222); c.closePath(); c.fill();
+    c.fillStyle="#ffe066"; c.beginPath();
+    c.moveTo(104,205); c.lineTo(104-fl*.55,211); c.lineTo(104,217); c.closePath(); c.fill();
+    c.fillStyle="#6cc7ff"; c.beginPath();
+    c.moveTo(104,208); c.lineTo(104-fl*.3,211); c.lineTo(104,214); c.closePath(); c.fill();
+    if(S.flame>0.55){
+      c.fillStyle="#ffb020"; c.font="900 26px 'Noto Sans TC',sans-serif"; c.textAlign="center";
+      c.fillText("砰！",64,182);
+    }
+  }
+  label(150,248,demo.throttle?"全油門尖嘯中":"收油 → 砰砰砰回火",demo.throttle?"#2ee66b":"#ffb020",13);
+  // rpm scale to 19,000 with shift zone
+  var bx=56,bw=368,by=292;
+  c.fillStyle="#0a1030"; c.fillRect(bx,by,bw,12);
+  c.strokeStyle="#4356b8"; c.lineWidth=1; c.strokeRect(bx,by,bw,12);
+  c.fillStyle="rgba(46,230,107,.4)";
+  c.fillRect(bx+bw*car.perfectLo/car.maxRpm,by,bw*(car.perfectHi-car.perfectLo)/car.maxRpm,12);
+  c.fillStyle=demo.rpm>car.redline-600?"#ff4757":"#ffb020";
+  c.fillRect(bx,by,bw*clamp(demo.rpm/car.maxRpm,0,1),12);
+  var rx=bx+bw*car.redline/car.maxRpm;
+  c.fillStyle="#ff4757"; c.fillRect(rx-1,by-4,3,20);
+  label(rx-16,by-12,"19,000","#ff8a94",12);
+  label(240,by+30,"轉速 "+Math.round(demo.rpm).toLocaleString()+" rpm · 排氣基頻約 "
+    +Math.round(demo.rpm/12).toLocaleString()+" Hz","#ffe9a8",13);
+}
+function drawCutaway(demo,dt){
+  if(CAR().f1&&S.mode!=="learn"&&S.mode!=="compare"){ drawV10(demo,dt); return; }
+  if(CAR().na&&S.mode!=="learn"&&S.mode!=="compare"){ drawNA(demo,dt); return; }
+  var W=480,H=330;
+  c.fillStyle="#070c28"; c.fillRect(0,0,W,H);
+  // grid dots
+  c.fillStyle="#141d4d";
+  for(var gx=12;gx<W;gx+=24) for(var gy=12;gy<H;gy+=24) c.fillRect(gx,gy,2,2);
+  shaftRot+=dt*(2+demo.boost*26+(demo.throttle?demo.rpm/900:1));
+  var shakeX=demo.surge>0?(Math.random()-.5)*3:0;
+  c.save(); c.translate(shakeX,0);
+  // ---- pipes (under housings) ----
+  c.lineCap="round";
+  function pipe(pts,color,width){
+    c.strokeStyle=color; c.lineWidth=width; c.beginPath();
+    pts.forEach(function(p,i){ i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]); });
+    c.stroke();
+  }
+  pipe([[36,262],[96,262],[128,238],[140,196]],"#5a2c14",30);       // exhaust in
+  pipe([[128,150],[96,120],[92,66]],"#4a2410",26);                    // exhaust out
+  pipe([[300,66],[300,116],[272,146]],"#173a5e",28);                  // intake in
+  pipe([[238,196],[252,214],[300,214],[408,214]],"#1b4a7a",30);      // charge pipe
+  // pipe inner glow by pressure
+  c.globalAlpha=.25+.5*clamp(demo.boost/1.4,0,1);
+  pipe([[252,214],[300,214],[408,214]],"#38bdf8",16);
+  c.globalAlpha=1;
+  // ---- engine block (right) ----
+  c.fillStyle="#232c5e"; c.fillRect(408,176,58,84);
+  c.fillStyle="#2f3a78"; c.fillRect(408,176,58,12);
+  c.fillStyle="#39448c";
+  for(var i=0;i<3;i++) c.fillRect(416+i*16,196,10,44);
+  label(430,282,"引擎","#c9d6ff");
+  // exhaust manifold stub from engine bottom to left pipe start
+  pipe([[420,260],[300,286],[120,286],[60,272]],"#3d1e0e",16);
+  // ---- turbine housing (left, hot) ----
+  snail(150,182,58,"#8a3b12","#c75b1e");
+  impeller(150,182,34,shaftRot,"#ffb020","#7a4b00");
+  label(150,262,"渦輪葉輪","#ffb98a");
+  label(60,244,"廢氣 →","#ff8c2e");
+  label(128,44,"廢氣排出","#ff8c2e");
+  // ---- compressor housing (right of turbine) ----
+  snail(252,182,58,"#155e8a","#1f8ac2");
+  impeller(252,182,34,-shaftRot,"#a5e3ff","#155e8a");
+  label(252,262,"壓縮葉輪","#a5e3ff");
+  label(300,48,"空氣吸入","#38bdf8");
+  // shaft
+  c.fillStyle="#e8ecff"; c.fillRect(182,178,40,8);
+  c.fillStyle="#8fa3c8"; c.fillRect(196,172,12,20);
+  // center cartridge
+  c.fillStyle="#39415e"; c.beginPath(); c.arc(201,182,17,0,Math.PI*2); c.fill();
+  c.fillStyle="#e8ecff"; c.beginPath(); c.arc(201,182,5,0,Math.PI*2); c.fill();
+  // ---- throttle body ----
+  var tx=382,ty=214;
+  c.fillStyle="#4a5578"; c.fillRect(tx-13,ty-24,26,48);
+  c.strokeStyle="#c7d2e8"; c.lineWidth=2; c.strokeRect(tx-13,ty-24,26,48);
+  var plateA=demo.throttle?0.18:1.35; // 0=open(horizontal flow), ~90deg closed
+  c.strokeStyle=demo.throttle?"#2ee66b":"#ff4757"; c.lineWidth=5;
+  c.beginPath();
+  c.moveTo(tx-Math.sin(plateA)*20,ty-Math.cos(plateA)*20);
+  c.lineTo(tx+Math.sin(plateA)*20,ty+Math.cos(plateA)*20);
+  c.stroke();
+  label(tx,158,"節氣門","#ffe9a8");
+  label(tx,262,demo.throttle?"開啟":"關閉!",demo.throttle?"#2ee66b":"#ff8a94");
+  // trapped pressure warning
+  if(demo.trapped||demo.surge>0){
+    c.fillStyle="rgba(255,71,87,.9)"; c.font="900 15px 'Noto Sans TC',sans-serif"; c.textAlign="center";
+    if(Math.sin(S.time*9)>-0.2) c.fillText("⚠ 壓力被困住了!",322,186);
+  }
+  // ---- blow-off valve on charge pipe ----
+  var bx=330,by=196;
+  c.fillStyle="#4a5578"; c.fillRect(bx-11,by-26,22,28);
+  var lift=demo.bovOpen>0?12:0;
+  c.fillStyle=demo.bovOpen>0?"#22d3ee":"#8fa3c8";
+  c.beginPath(); c.arc(bx,by-30-lift,13,Math.PI,0); c.fill();
+  c.fillRect(bx-13,by-30-lift,26,5);
+  c.strokeStyle="#c7d2e8"; c.lineWidth=2;
+  c.beginPath(); c.moveTo(bx,by-24); c.lineTo(bx,by-30-lift); c.stroke();
+  if(S.hasBov||demo.bovOpen>0) label(bx,140,"洩壓閥","#a5f3fc");
+  else label(bx,140,"✕ 無洩壓閥","#ff8a94");
+  if(demo.bovOpen>0){
+    c.fillStyle="#e2f4ff"; c.font="900 17px 'Press Start 2P',monospace"; c.textAlign="center";
+    c.fillText("PTSSS",bx,96);
+  }
+  if(demo.surge>0){
+    c.fillStyle="#ff7ab5"; c.font="900 15px 'Press Start 2P',monospace"; c.textAlign="center";
+    c.fillText("STU-TU-TU",252,96);
+    // reverse arrows
+    c.strokeStyle="#ff2e88"; c.lineWidth=3;
+    [0,1].forEach(function(k){
+      var ax=350-k*44-((S.time*90)%22);
+      c.beginPath(); c.moveTo(ax,196); c.lineTo(ax-16,196);
+      c.moveTo(ax-16,196); c.lineTo(ax-8,190); c.moveTo(ax-16,196); c.lineTo(ax-8,202); c.stroke();
+    });
+  }
+  // ---- flow particles ----
+  spawnFlow(demo,dt);
+  flowP=flowP.filter(function(p){return p.t<1});
+  flowP.forEach(function(p){
+    p.t+=p.sp*dt*(p.kind==="ex"?(.6+demo.rpm/7000):1);
+    var pos=pipePath(p.kind,p.t);
+    var col=p.kind==="ex"?"#ff8c2e":p.kind==="in"?"#38bdf8":p.kind==="vent"?"#e2f4ff":"#ff7ab5";
+    c.globalAlpha=clamp(1.2-p.t,0,1);
+    c.fillStyle=col;
+    var s=p.kind==="vent"?5:6;
+    c.fillRect(pos[0]-s/2+(p.kind==="vent"?p.lane*.4:p.lane*.25),pos[1]-s/2+(p.kind==="vent"?0:p.lane*.25),s,s);
+  });
+  c.globalAlpha=1;
+  // ---- pressure gauge ----
+  var gx2=56,gy2=66,gr=34;
+  c.fillStyle="#0a1030"; c.beginPath(); c.arc(gx2,gy2,gr,0,Math.PI*2); c.fill();
+  c.strokeStyle="#4356b8"; c.lineWidth=3; c.stroke();
+  for(var a=0;a<=8;a++){
+    var ang=Math.PI*.75+a*(Math.PI*1.5/8);
+    c.strokeStyle=a>=6?"#ff4757":"#9fb0e8"; c.lineWidth=2;
+    c.beginPath();
+    c.moveTo(gx2+Math.cos(ang)*(gr-8),gy2+Math.sin(ang)*(gr-8));
+    c.lineTo(gx2+Math.cos(ang)*(gr-3),gy2+Math.sin(ang)*(gr-3));
+    c.stroke();
+  }
+  var nang=Math.PI*.75+clamp(demo.boost/(CAR().f1?2.9:1.6),0,1)*Math.PI*1.5;
+  c.strokeStyle="#ffb020"; c.lineWidth=4;
+  c.beginPath(); c.moveTo(gx2,gy2); c.lineTo(gx2+Math.cos(nang)*(gr-11),gy2+Math.sin(nang)*(gr-11)); c.stroke();
+  c.fillStyle="#fff"; c.beginPath(); c.arc(gx2,gy2,4,0,Math.PI*2); c.fill();
+  label(gx2,gy2+gr+18,"增壓 "+demo.boost.toFixed(2)+" bar","#ffe9a8");
+  c.restore();
+  function snail(cx,cy,r,outer,inner){
+    c.fillStyle=outer; c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.fill();
+    c.fillStyle=inner; c.beginPath(); c.arc(cx,cy,r-9,0,Math.PI*2); c.fill();
+    c.fillStyle="#0a0f2e"; c.beginPath(); c.arc(cx,cy,r-17,0,Math.PI*2); c.fill();
+    c.strokeStyle="rgba(255,255,255,.35)"; c.lineWidth=2;
+    c.beginPath(); c.arc(cx,cy,r-4,Math.PI*1.1,Math.PI*1.6); c.stroke();
+  }
+  function impeller(cx,cy,r,rot,col,hub){
+    c.save(); c.translate(cx,cy); c.rotate(rot);
+    c.fillStyle=col;
+    for(var i=0;i<9;i++){
+      c.rotate(Math.PI*2/9);
+      c.beginPath();
+      c.moveTo(4,-3); c.lineTo(r,-9); c.lineTo(r,3); c.lineTo(6,5);
+      c.closePath(); c.fill();
+    }
+    c.restore();
+    c.fillStyle=hub; c.beginPath(); c.arc(cx,cy,9,0,Math.PI*2); c.fill();
+    c.fillStyle="#fff"; c.beginPath(); c.arc(cx,cy,3,0,Math.PI*2); c.fill();
+  }
+  function label(x,y,text,col){
+    c.font="900 14px 'Noto Sans TC',sans-serif"; c.textAlign="center";
+    c.fillStyle="rgba(4,8,28,.75)";
+    var w=c.measureText(text).width+12;
+    c.fillRect(x-w/2,y-13,w,19);
+    c.fillStyle=col; c.fillText(text,x,y+2);
+  }
+}
+
+/* ============ SIMULATION ============ */
+function stepSim(dt){
+  // countdown
+  if(S.phase==="count"){
+    S.countT-=dt;
+    var n=Math.ceil(S.countT-0.999);
+    if(S.countT>1){
+      if($("countNum").textContent!=String(n)){ $("countNum").textContent=n; beep(440,.16,.14); }
+    }else if(S.countT>0){
+      if($("countNum").textContent!=="GO!"){ $("countNum").textContent="GO!"; beep(880,.4,.16); }
+    }else{
+      $("countOverlay").hidden=true; S.phase="run";
+    }
+  }
+  var car=CAR();
+  S.prevRpm=S.rpm;
+  S.vtecCooldown=Math.max(0,S.vtecCooldown-dt); S.alsCooldown=Math.max(0,(S.alsCooldown||0)-dt);
+  var driving=(S.phase==="run");
+  if(driving && S.mode==="challenge"){
+    S.timeLeft-=dt;
+    if(S.timeLeft<=10.05 && Math.ceil(S.timeLeft)!==Math.ceil(S.timeLeft+dt) && S.timeLeft>0) beep(660,.1,.08);
+    if(S.timeLeft<=0){ S.timeLeft=0; finishChallenge(); }
+  }
+  // RPM dynamics (per-car redline / rev speed)
+  var speedFloor=car.idle+(S.speed/gearTop(S.gear))*(car.redline-1500)*(driving?1:0);
+  if(S.throttle){
+    var rate=((3050-S.gear*215)*car.rpmRate)*(1-S.rpm/(car.maxRpm*1.28))+520;
+    S.rpm+=rate*dt;
+    var limiter=car.redline+180;
+    if(S.rpm>=limiter){ S.rpm=limiter-Math.abs(Math.sin(S.time*46))*280; S.flame=Math.max(S.flame,.45);
+      if(car.id==="rx7"&&Math.random()<dt*3) playBackfire(.7);
+      if(car.f1&&S.alsCooldown<=0){ S.alsCooldown=.38; triggerAls(.95,1,3,true); } }
+  }else{
+    var target=driving?Math.max(car.idle,speedFloor*.92):car.idle;
+    S.rpm=lerp(S.rpm,target,1-Math.exp(-dt*2.4));
+  }
+  S.rpm=clamp(S.rpm,car.idle-120,car.maxRpm);
+  // VTEC crossover (NSX)
+  if(car.na&&S.throttle&&S.prevRpm<car.vtecRpm&&S.rpm>=car.vtecRpm&&S.vtecCooldown<=0){
+    S.vtecCooldown=1.4; S.vtecCount++; playVtec();
+    popup("VTEC 啟動！","sound"); S.flame=Math.max(S.flame,.3);
+    if(S.phase==="run") S.score+=150*S.combo;
+    updateGoals(true);
+  }
+  // boost dynamics (NSX: none)
+  var boostTarget=(!car.na&&S.throttle&&S.rpm>car.boostFrom)
+    ? clamp((S.rpm-car.boostFrom)/(car.redline-car.boostFrom-500),0,1)*car.boostMax : 0;
+  var k=boostTarget>S.boost?car.spool:5.5;
+  S.boost=lerp(S.boost,boostTarget,1-Math.exp(-dt*k));
+  if(S.boost<0.005) S.boost=0;
+  // speed
+  if(driving){
+    if(S.throttle){
+      var gearCap=gearTop(S.gear)*(0.35+0.65*clamp(S.rpm/car.redline,0,1));
+      var power=car.na?(0.6+0.55*clamp(S.rpm/car.redline,0,1)+(S.vtecMix||0)*.28)
+                      :car.f1?(0.72+(S.boost/car.boostMax)*.8)
+                      :(0.52+S.boost*.58);
+      var accel=(26-S.gear*2.6)*car.accel*power;
+      if(S.speed<gearCap) S.speed=Math.min(gearCap,S.speed+accel*dt*3.2);
+      else S.speed=lerp(S.speed,gearCap,dt*1.5);
+    }else{
+      S.speed=Math.max(0,S.speed-(S.brake?95:9)*dt);
+    }
+    if(S.brake) S.speed=Math.max(0,S.speed-70*dt);
+    S.dist+=S.speed/3.6*dt;
+    S.topSpeed=Math.max(S.topSpeed,S.speed);
+    if(S.phase==="run"&&S.mode==="challenge") S.score+=S.speed*dt*0.55;
+    updateGoals(true);
+  }else{
+    S.speed=lerp(S.speed,0,dt*2);
+  }
+  S.scroll+=S.speed*dt*2.6;
+  S.wheelRot+=S.speed*dt*0.16;
+  S.shake=Math.max(0,S.shake-dt*7);
+  S.bovAnim=Math.max(0,S.bovAnim-dt*1.4);
+  S.surgeAnim=Math.max(0,S.surgeAnim-dt*1.1);
+  S.flame=Math.max(0,S.flame-dt*2.2);
+  return {rpm:S.rpm,boost:S.boost,throttle:S.throttle,
+          bovOpen:S.bovAnim>0.25?1:0, surge:S.surgeAnim>0.2?1:0,
+          trapped:(!S.throttle&&S.boost>0.55&&!S.hasBov)?1:0};
+}
+
+/* ============ HUD ============ */
+function updateZone(){
+  var car=CAR(), zone=$("rpmZone");
+  zone.style.left=(car.perfectLo/car.maxRpm*100)+"%";
+  zone.style.width=((car.perfectHi-car.perfectLo)/car.maxRpm*100)+"%";
+  $("rpmZoneLabel").style.left=((car.perfectLo+car.perfectHi)/2/car.maxRpm*100)+"%";
+  $("redlineTick").style.left=(car.redline/car.maxRpm*100)+"%";
+}
+function updateHUD(demo){
+  $("hudScore").textContent=Math.round(S.score).toLocaleString();
+  $("hudCombo").textContent="x"+S.combo;
+  $("hudDist").textContent=Math.round(S.dist).toLocaleString()+" m";
+  $("hudTime").textContent=S.mode==="challenge"?S.timeLeft.toFixed(1):"∞";
+  $("hudTime").style.color=(S.mode==="challenge"&&S.timeLeft<=10&&S.phase==="run")?"#ff8a94":"#fff";
+  $("hudSpeed").textContent=Math.round(S.speed);
+  $("gearNum").textContent=S.gear;
+  var car=CAR();
+  var rpmPct=demo.rpm/car.maxRpm*100;
+  var fill=$("rpmFill");
+  fill.style.width=rpmPct+"%";
+  fill.className="bar-fill rpm"+(demo.rpm>car.redline-350?" red":demo.rpm>=car.perfectLo?" hot":"");
+  $("rpmVal").textContent=Math.round(demo.rpm).toLocaleString()+" / "+car.redline.toLocaleString();
+  if(car.na){
+    $("boostFill").style.width=clamp(demo.rpm/car.redline*100,0,100)+"%";
+    $("boostVal").textContent=demo.rpm>=car.vtecRpm?"VTEC ON 🔥":"5,800 觸發";
+  }else{
+    $("boostFill").style.width=clamp(demo.boost/Math.max(1.6,car.boostMax*1.08)*100,0,100)+"%";
+    $("boostVal").textContent=car.f1?Math.round(demo.rpm/12).toLocaleString()+" Hz":demo.boost.toFixed(2)+" bar";
+  }
+  var st=$("stThrottle");
+  st.textContent=demo.throttle?"開啟":"關閉";
+  st.className="v "+(demo.throttle?"on":"warn");
+  var sv=$("stValve"), sp=$("stPressure");
+  if(car.na){
+    var on=demo.rpm>=car.vtecRpm;
+    sv.textContent=on?"啟動中 🔥":"待命";
+    sv.className="v "+(on?"hot":"");
+    sp.textContent="自然進氣 NA";
+    sp.className="v on";
+  }else{
+    if(car.f1){ sv.textContent=S.alsOn?"開 💥 砰砰砰":"關"; sv.className="v "+(S.alsOn?"hot":"warn"); }
+    else if(!S.hasBov){ sv.textContent="無（喘振）"; sv.className="v hot"; }
+    else if(demo.bovOpen>0){ sv.textContent="開啟洩壓中"; sv.className="v on"; }
+    else { sv.textContent="關閉"; sv.className="v"; }
+    sp.textContent=car.f1?Math.round(demo.rpm/12).toLocaleString()+" Hz 基頻":demo.boost.toFixed(2)+" bar";
+    sp.className="v "+(demo.boost>car.boostMax*.72?"hot":demo.boost>car.boostMax*.3?"warn":"");
+  }
+}
+
+/* ============ MAIN LOOP ============ */
+var lastTs=performance.now();
+function frame(ts){
+  var dt=Math.min(.05,(ts-lastTs)/1000); lastTs=ts;
+  S.time+=dt;
+  S.bangFlash=Math.max(0,(S.bangFlash||0)-dt*3.2);
+  var demo;
+  if(S.previewT>0&&(S.mode==="challenge"||S.mode==="free")){
+    demo=previewDemo(dt);
+  }else if(S.mode==="learn"){
+    learnT+=dt;
+    demo=learnDemo(learnT);
+    maybeDemoSound(demo);
+    S.rpm=demo.rpm; S.boost=demo.boost; S.speed=lerp(S.speed,demo.throttle?86:26,dt*1.5);
+    S.scroll+=S.speed*dt*2.6; S.wheelRot+=S.speed*dt*.16;
+    S.bovAnim=Math.max(0,S.bovAnim-dt*1.4); S.surgeAnim=Math.max(0,S.surgeAnim-dt*1.1);
+    S.flame=Math.max(0,S.flame-dt*2.2); S.shake=Math.max(0,S.shake-dt*7);
+  }else if(S.mode==="compare"){
+    demo={rpm:CAR().idle+Math.sin(S.time*2)*60,boost:S.bovAnim>0||S.surgeAnim>0?.9:.06,
+          throttle:false,bovOpen:S.bovAnim>0.25?1:0,surge:S.surgeAnim>0.2?1:0};
+    S.speed=lerp(S.speed,0,dt*2);
+    S.bovAnim=Math.max(0,S.bovAnim-dt*1.1); S.surgeAnim=Math.max(0,S.surgeAnim-dt*0.9);
+    drawWaves();
+  }else{
+    demo=stepSim(dt);
+  }
+  drawScene(dt);
+  drawCutaway(demo,dt);
+  updateHUD(demo);
+  updateEngineAudio(demo.rpm,demo.boost,demo.throttle);
+  requestAnimationFrame(frame);
+}
+refreshGoalDefs(); buildGoals(); updateGoals(false);
+buildGarage(); selectCar("gtr",false); S.previewT=0; $("popups").innerHTML="";
+syncTabs(); renderStep();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
